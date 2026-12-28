@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+    "SpanningTreesIsometricSubgraphsNetwork.isometric_extension",
+    "SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension",
+    "SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors",
+    "SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed",
+    "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+    "SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds",
+    "SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone",
+    "SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds",
+    "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+    "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+    "SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV",
+    "SpanningTreesIsometricSubgraphsNetwork.decorated_ladders",
+    "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+    "SpanningTreesIsometricSubgraphsNetwork.routing_duality",
+    "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+    "SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities",
+    "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+    "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+    "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+    "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+    "SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained",
+    "SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained",
+    "SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

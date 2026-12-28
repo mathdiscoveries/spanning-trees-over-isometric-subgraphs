@@ -1,0 +1,1339 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.source",
+          "type": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex"
+        },
+        {
+          "arguments": [],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.sink",
+          "type": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "w",
+              "type": "List (Bool × Bool)"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "Bool"
+            }
+          ],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.mid",
+          "type": "List (Bool × Bool) → Bool → SpanningTreesIsometricSubgraphsNetwork.DiamondVertex"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.DiamondVertex",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.GraphClass",
+      "type": "Type 1",
+      "value": "⦃α β : Type⦄ → Graph α β → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsAdmissible",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass → {α β : Type} → Graph α β → α → α → Prop",
+      "value": "fun (A : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {α β : Type} (R : Graph α β) (s t : α) =>\n  ∀ (p : List (β × α)),\n    SpanningTreesIsometricSubgraphsNetwork.IsPath R s p t →\n      A (R.deleteVerts {v : α | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport s p})"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsBlock",
+      "type": "{α β : Type} → Graph α β → Graph α β → Prop",
+      "value": "fun {α β : Type} (B G : Graph α β) =>\n  Maximal (fun (K : Graph α β) => K ≤ G ∧ SpanningTreesIsometricSubgraphsNetwork.IsNonseparable K) B"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsComponent",
+      "type": "{α β : Type} → Graph α β → Graph α β → Prop",
+      "value": "fun {α β : Type} (F G : Graph α β) =>\n  Maximal (fun (K : Graph α β) => K ≤ G ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn K) F"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsConn",
+      "type": "{α β : Type} → Graph α β → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) =>\n  G.vertexSet.Nonempty ∧\n    ∀ x ∈ G.vertexSet, ∀ y ∈ G.vertexSet, ∃ (p : List (β × α)), SpanningTreesIsometricSubgraphsNetwork.IsWalk G x p y"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "ends",
+              "type": "∀ e ∈ Q.edgeSet, Q.IsLink e (s e) (t e)"
+            },
+            {
+              "binder": "explicit",
+              "name": "network",
+              "type": "∀ e ∈ Q.edgeSet, SpanningTreesIsometricSubgraphsNetwork.IsNetwork (R e) (s e) (t e)"
+            },
+            {
+              "binder": "explicit",
+              "name": "interior_core",
+              "type": "∀ e ∈ Q.edgeSet, Disjoint ((R e).vertexSet \\ {s e, t e}) Q.vertexSet"
+            },
+            {
+              "binder": "explicit",
+              "name": "interiors",
+              "type": "∀ e ∈ Q.edgeSet, ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint ((R e).vertexSet \\ {s e, t e}) ((R f).vertexSet \\ {s f, t f})"
+            },
+            {
+              "binder": "explicit",
+              "name": "edges",
+              "type": "∀ e ∈ Q.edgeSet, ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint (R e).edgeSet (R f).edgeSet"
+            },
+            {
+              "binder": "explicit",
+              "name": "vertexSet_eq",
+              "type": "G.vertexSet = Q.vertexSet ∪ ⋃ e ∈ Q.edgeSet, (R e).vertexSet"
+            },
+            {
+              "binder": "explicit",
+              "name": "isLink_iff",
+              "type": "∀ (f : β) (x y : α), G.IsLink f x y ↔ ∃ e ∈ Q.edgeSet, (R e).IsLink f x y"
+            }
+          ],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.mk",
+          "type": "∀ {α β γ : Type} {G : Graph α β} {Q : Graph α γ} {R : γ → Graph α β} {s t : γ → α},\n  (∀ e ∈ Q.edgeSet, Q.IsLink e (s e) (t e)) →\n    (∀ e ∈ Q.edgeSet, SpanningTreesIsometricSubgraphsNetwork.IsNetwork (R e) (s e) (t e)) →\n      (∀ e ∈ Q.edgeSet, Disjoint ((R e).vertexSet \\ {s e, t e}) Q.vertexSet) →\n        (∀ e ∈ Q.edgeSet,\n            ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint ((R e).vertexSet \\ {s e, t e}) ((R f).vertexSet \\ {s f, t f})) →\n          (∀ e ∈ Q.edgeSet, ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint (R e).edgeSet (R f).edgeSet) →\n            G.vertexSet = Q.vertexSet ∪ ⋃ e ∈ Q.edgeSet, (R e).vertexSet →\n              (∀ (f : β) (x y : α), G.IsLink f x y ↔ ∃ e ∈ Q.edgeSet, (R e).IsLink f x y) →\n                SpanningTreesIsometricSubgraphsNetwork.IsExpansion G Q R s t"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "ends",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.ends",
+          "type": "∀ e ∈ Q.edgeSet, Q.IsLink e (s e) (t e)"
+        },
+        {
+          "binder": "explicit",
+          "name": "network",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.network",
+          "type": "∀ e ∈ Q.edgeSet, SpanningTreesIsometricSubgraphsNetwork.IsNetwork (R e) (s e) (t e)"
+        },
+        {
+          "binder": "explicit",
+          "name": "interior_core",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.interior_core",
+          "type": "∀ e ∈ Q.edgeSet, Disjoint ((R e).vertexSet \\ {s e, t e}) Q.vertexSet"
+        },
+        {
+          "binder": "explicit",
+          "name": "interiors",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.interiors",
+          "type": "∀ e ∈ Q.edgeSet, ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint ((R e).vertexSet \\ {s e, t e}) ((R f).vertexSet \\ {s f, t f})"
+        },
+        {
+          "binder": "explicit",
+          "name": "edges",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.edges",
+          "type": "∀ e ∈ Q.edgeSet, ∀ f ∈ Q.edgeSet, e ≠ f → Disjoint (R e).edgeSet (R f).edgeSet"
+        },
+        {
+          "binder": "explicit",
+          "name": "vertexSet_eq",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.vertexSet_eq",
+          "type": "G.vertexSet = Q.vertexSet ∪ ⋃ e ∈ Q.edgeSet, (R e).vertexSet"
+        },
+        {
+          "binder": "explicit",
+          "name": "isLink_iff",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion.isLink_iff",
+          "type": "∀ (f : β) (x y : α), G.IsLink f x y ↔ ∃ e ∈ Q.edgeSet, (R e).IsLink f x y"
+        }
+      ],
+      "kind": "structure",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsExpansion",
+      "type": "{α β γ : Type} → Graph α β → Graph α γ → (γ → Graph α β) → (γ → α) → (γ → α) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsExpansionOver",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass →\n  SpanningTreesIsometricSubgraphsNetwork.GraphClass → {α β : Type} → Graph α β → Prop",
+      "value": "fun (C A : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {α β : Type} (B : Graph α β) =>\n  ∃ (γ : Type) (Q : Graph α γ) (R : γ → Graph α β) (s : γ → α) (t : γ → α),\n    SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless Q ∧\n      SpanningTreesIsometricSubgraphsNetwork.IsConn Q ∧\n        C Q ∧\n          SpanningTreesIsometricSubgraphsNetwork.IsExpansion B Q R s t ∧\n            ∀ e ∈ Q.edgeSet, SpanningTreesIsometricSubgraphsNetwork.IsAdmissible A (R e) (s e) (t e)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless",
+      "type": "{α β : Type} → Graph α β → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) => G.vertexSet.Finite ∧ G.edgeSet.Finite ∧ G.Loopless"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection.eq_1",
+          "statement": "∀ {α β : Type} {G : Graph α β} (tl hd : (↑G.edgeSet : Type) → α) (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P = (P ∘ₗ P = P ∧ P.range = SpanningTreesIsometricSubgraphsNetwork.gradientSpace tl hd)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection",
+      "type": "{α β : Type} → {G : Graph α β} → (↑G.edgeSet → α) → (↑G.edgeSet → α) → ((↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ) → Prop",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} →\n    ((↑G.edgeSet : Type) → α) →\n      ((↑G.edgeSet : Type) → α) → (((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) → Prop",
+      "value": "fun {α β : Type} {G : Graph α β} (tl hd : ↑G.edgeSet → α) (P : (↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ) =>\n  P ∘ₗ P = P ∧ P.range = SpanningTreesIsometricSubgraphsNetwork.gradientSpace tl hd",
+      "value_typed": "fun {α β : Type} {G : Graph α β} (tl hd : (↑G.edgeSet : Type) → α)\n    (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) =>\n  P ∘ₗ P = P ∧ P.range = SpanningTreesIsometricSubgraphsNetwork.gradientSpace tl hd"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsIsometric",
+      "type": "{α β : Type} → Graph α β → Graph α β → (β → ℝ) → Prop",
+      "value": "fun {α β : Type} (X G : Graph α β) (ℓ : β → ℝ) =>\n  X ≤ G ∧\n    ∀ x ∈ X.vertexSet,\n      ∀ y ∈ X.vertexSet,\n        SpanningTreesIsometricSubgraphsNetwork.pathDist X ℓ x y =\n          SpanningTreesIsometricSubgraphsNetwork.pathDist G ℓ x y"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsLinearRouting",
+      "type": "{α β : Type} →\n  {G : Graph α β} →\n    [inst : Fintype ↑G.vertexSet] →\n      [Fintype ↑G.edgeSet] →\n        (↑G.edgeSet → α) →\n          (↑G.edgeSet → α) → (↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ) → Prop",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} →\n    [inst : Fintype (↑G.vertexSet : Type)] →\n      [Fintype (↑G.edgeSet : Type)] →\n        ((↑G.edgeSet : Type) → α) →\n          ((↑G.edgeSet : Type) → α) →\n            (↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) → Prop",
+      "value": "fun {α β : Type} {G : Graph α β} [Fintype ↑G.vertexSet] [Fintype ↑G.edgeSet] (tl hd : ↑G.edgeSet → α)\n    (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ) =>\n  ∀ (b : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G)),\n    (SpanningTreesIsometricSubgraphsNetwork.incidence tl hd).mulVec (Q b) = ↑b",
+      "value_typed": "fun {α β : Type} {G : Graph α β} [Fintype (↑G.vertexSet : Type)] [Fintype (↑G.edgeSet : Type)]\n    (tl hd : (↑G.edgeSet : Type) → α)\n    (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) =>\n  ∀ (b : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G)),\n    (SpanningTreesIsometricSubgraphsNetwork.incidence tl hd).mulVec\n        ((Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) → (↑G.edgeSet : Type) → ℝ) b) =\n      (↑b : (↑G.vertexSet : Type) → ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsMinor",
+      "type": "{α β α' β' : Type} → Graph α' β' → Graph α β → Prop",
+      "value": "fun {α β α' β' : Type} (Z : Graph α' β') (G : Graph α β) =>\n  Z.Loopless ∧\n    ∃ (S : α' → Set α) (φ : ↑Z.edgeSet → β),\n      (∀ z ∈ Z.vertexSet, S z ⊆ G.vertexSet ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn (G.induce (S z))) ∧\n        (∀ z ∈ Z.vertexSet, ∀ w ∈ Z.vertexSet, z ≠ w → Disjoint (S z) (S w)) ∧\n          Function.Injective φ ∧\n            ∀ (e : ↑Z.edgeSet) (z w : α'), Z.IsLink (↑e) z w → ∃ x ∈ S z, ∃ y ∈ S w, G.IsLink (φ e) x y",
+      "value_typed": "fun {α β α' β' : Type} (Z : Graph α' β') (G : Graph α β) =>\n  Z.Loopless ∧\n    ∃ (S : α' → Set α) (φ : (↑Z.edgeSet : Type) → β),\n      (∀ z ∈ Z.vertexSet, S z ⊆ G.vertexSet ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn (G.induce (S z))) ∧\n        (∀ z ∈ Z.vertexSet, ∀ w ∈ Z.vertexSet, z ≠ w → Disjoint (S z) (S w)) ∧\n          Function.Injective φ ∧\n            ∀ (e : (↑Z.edgeSet : Type)) (z w : α'), Z.IsLink (↑e : β') z w → ∃ x ∈ S z, ∃ y ∈ S w, G.IsLink (φ e) x y"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass → Prop",
+      "value": "fun (C : SpanningTreesIsometricSubgraphsNetwork.GraphClass) =>\n  ∀ ⦃α β α' β' : Type⦄ (G : Graph α β) (Z : Graph α' β'), C G → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → C Z"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsNetwork",
+      "type": "{α β : Type} → Graph α β → α → α → Prop",
+      "value": "fun {α β : Type} (R : Graph α β) (s t : α) =>\n  SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless R ∧\n    SpanningTreesIsometricSubgraphsNetwork.IsConn R ∧ s ∈ R.vertexSet ∧ t ∈ R.vertexSet ∧ s ≠ t"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsNonseparable",
+      "type": "{α β : Type} → Graph α β → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) =>\n  SpanningTreesIsometricSubgraphsNetwork.IsConn G ∧\n    G.edgeSet.Nonempty ∧ ∀ v ∈ G.vertexSet, SpanningTreesIsometricSubgraphsNetwork.IsConn (G.deleteVerts {v})"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsOrientation",
+      "type": "{α β : Type} → (G : Graph α β) → (↑G.edgeSet → α) → (↑G.edgeSet → α) → Prop",
+      "type_typed": "{α β : Type} → (G : Graph α β) → ((↑G.edgeSet : Type) → α) → ((↑G.edgeSet : Type) → α) → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) (tl hd : ↑G.edgeSet → α) => ∀ (e : ↑G.edgeSet), G.IsLink (↑e) (tl e) (hd e)",
+      "value_typed": "fun {α β : Type} (G : Graph α β) (tl hd : (↑G.edgeSet : Type) → α) =>\n  ∀ (e : (↑G.edgeSet : Type)), G.IsLink (↑e : β) (tl e) (hd e)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsPath",
+      "type": "{α β : Type} → Graph α β → α → List (β × α) → α → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) (x : α) (p : List (β × α)) (y : α) =>\n  SpanningTreesIsometricSubgraphsNetwork.IsWalk G x p y ∧ (SpanningTreesIsometricSubgraphsNetwork.walkSupport x p).Nodup"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "subset",
+              "type": "∀ (j : Fin m), X j ⊆ G.vertexSet"
+            },
+            {
+              "binder": "explicit",
+              "name": "vertex",
+              "type": "∀ v ∈ G.vertexSet, ∃ (j : Fin m), v ∈ X j"
+            },
+            {
+              "binder": "explicit",
+              "name": "edge",
+              "type": "∀ (e : β) (x y : α), G.IsLink e x y → ∃ (j : Fin m), x ∈ X j ∧ y ∈ X j"
+            },
+            {
+              "binder": "explicit",
+              "name": "interval",
+              "type": "∀ v ∈ G.vertexSet, {j : Fin m | v ∈ X j}.OrdConnected"
+            }
+          ],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition.mk",
+          "type": "∀ {α β : Type} {G : Graph α β} {m : ℕ} {X : Fin m → Set α},\n  (∀ (j : Fin m), X j ⊆ G.vertexSet) →\n    (∀ v ∈ G.vertexSet, ∃ (j : Fin m), v ∈ X j) →\n      (∀ (e : β) (x y : α), G.IsLink e x y → ∃ (j : Fin m), x ∈ X j ∧ y ∈ X j) →\n        (∀ v ∈ G.vertexSet, {j : Fin m | v ∈ X j}.OrdConnected) →\n          SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "subset",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition.subset",
+          "type": "∀ (j : Fin m), X j ⊆ G.vertexSet"
+        },
+        {
+          "binder": "explicit",
+          "name": "vertex",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition.vertex",
+          "type": "∀ v ∈ G.vertexSet, ∃ (j : Fin m), v ∈ X j"
+        },
+        {
+          "binder": "explicit",
+          "name": "edge",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition.edge",
+          "type": "∀ (e : β) (x y : α), G.IsLink e x y → ∃ (j : Fin m), x ∈ X j ∧ y ∈ X j"
+        },
+        {
+          "binder": "explicit",
+          "name": "interval",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition.interval",
+          "type": "∀ v ∈ G.vertexSet, {j : Fin m | v ∈ X j}.OrdConnected"
+        }
+      ],
+      "kind": "structure",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition",
+      "type": "{α β : Type} → Graph α β → {m : ℕ} → (Fin m → Set α) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree",
+      "type": "{α β : Type} → Graph α β → Graph α β → Prop",
+      "value": "fun {α β : Type} (T G : Graph α β) =>\n  T ≤ G ∧\n    T.vertexSet = G.vertexSet ∧\n      SpanningTreesIsometricSubgraphsNetwork.IsConn T ∧ T.edgeSet.ncard + 1 = T.vertexSet.ncard"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsSubdivision",
+      "type": "{α β α' β' : Type} → Graph α' β' → Graph α β → Prop",
+      "value": "fun {α β α' β' : Type} (G' : Graph α' β') (G : Graph α β) =>\n  ∃ (ι : ↑G.vertexSet → α') (p : ↑G.edgeSet → List (β' × α')),\n    Function.Injective ι ∧\n      (∀ (e : ↑G.edgeSet),\n          ∃ (x : ↑G.vertexSet) (y : ↑G.vertexSet),\n            G.IsLink ↑e ↑x ↑y ∧ SpanningTreesIsometricSubgraphsNetwork.IsPath G' (ι x) (p e) (ι y)) ∧\n        (∀ (e : ↑G.edgeSet), ∀ v ∈ List.map Prod.snd (p e).dropLast, v ∉ Set.range ι) ∧\n          (∀ (e f : ↑G.edgeSet),\n              e ≠ f → (List.map Prod.snd (p e).dropLast).Disjoint (List.map Prod.snd (p f).dropLast)) ∧\n            (∀ (e f : ↑G.edgeSet), e ≠ f → (List.map Prod.fst (p e)).Disjoint (List.map Prod.fst (p f))) ∧\n              G'.vertexSet = Set.range ι ∪ {v : α' | ∃ (e : ↑G.edgeSet), v ∈ List.map Prod.snd (p e).dropLast} ∧\n                G'.edgeSet = {a : β' | ∃ (e : ↑G.edgeSet), a ∈ List.map Prod.fst (p e)}",
+      "value_typed": "fun {α β α' β' : Type} (G' : Graph α' β') (G : Graph α β) =>\n  ∃ (ι : (↑G.vertexSet : Type) → α') (p : (↑G.edgeSet : Type) → List (β' × α')),\n    Function.Injective ι ∧\n      (∀ (e : (↑G.edgeSet : Type)),\n          ∃ (x : (↑G.vertexSet : Type)) (y : (↑G.vertexSet : Type)),\n            G.IsLink (↑e : β) (↑x : α) (↑y : α) ∧ SpanningTreesIsometricSubgraphsNetwork.IsPath G' (ι x) (p e) (ι y)) ∧\n        (∀ (e : (↑G.edgeSet : Type)), ∀ v ∈ List.map Prod.snd (p e).dropLast, v ∉ Set.range ι) ∧\n          (∀ (e f : (↑G.edgeSet : Type)),\n              e ≠ f → (List.map Prod.snd (p e).dropLast).Disjoint (List.map Prod.snd (p f).dropLast)) ∧\n            (∀ (e f : (↑G.edgeSet : Type)), e ≠ f → (List.map Prod.fst (p e)).Disjoint (List.map Prod.fst (p f))) ∧\n              G'.vertexSet =\n                  Set.range ι ∪ {v : α' | ∃ (e : (↑G.edgeSet : Type)), v ∈ List.map Prod.snd (p e).dropLast} ∧\n                G'.edgeSet = {a : β' | ∃ (e : (↑G.edgeSet : Type)), a ∈ List.map Prod.fst (p e)}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw",
+      "type": "{α β : Type} → Graph α β → PMF (Graph α β) → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) (μ : PMF (Graph α β)) =>\n  ∀ T ∈ μ.support, SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree T G"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.IsWalk.eq_1",
+          "statement": "∀ {α β : Type} (G : Graph α β) (x x_1 : α), SpanningTreesIsometricSubgraphsNetwork.IsWalk G x [] x_1 = (x ∈ G.vertexSet ∧ x = x_1)"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.IsWalk.eq_2",
+          "statement": "∀ {α β : Type} (G : Graph α β) (x x_1 : α) (a : β × α) (p : List (β × α)), SpanningTreesIsometricSubgraphsNetwork.IsWalk G x (a :: p) x_1 = (G.IsLink a.1 x a.2 ∧ SpanningTreesIsometricSubgraphsNetwork.IsWalk G a.2 p x_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.IsWalk",
+      "type": "{α β : Type} → Graph α β → α → List (β × α) → α → Prop",
+      "value": "fun {α β : Type} (G : Graph α β) (x : α) (x_1 : List (β × α)) (x_2 : α) =>\n  List.brecOn (motive := fun (x : List (β × α)) => α → α → Prop) x_1\n    (SpanningTreesIsometricSubgraphsNetwork.IsWalk._f G) x x_2"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le",
+              "type": "2 ≤ n"
+            },
+            {
+              "binder": "explicit",
+              "name": "reports",
+              "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+            },
+            {
+              "binder": "explicit",
+              "name": "lt",
+              "type": "∀ e ∈ reports, e.1 < e.2"
+            },
+            {
+              "binder": "explicit",
+              "name": "connected",
+              "type": "(SpanningTreesIsometricSubgraphsNetwork.intervalGraph reports).Connected"
+            },
+            {
+              "binder": "explicit",
+              "name": "width",
+              "type": "Fin (n + 1) × Fin (n + 1) → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "width_pos",
+              "type": "∀ e ∈ reports, 0 < width e"
+            },
+            {
+              "binder": "explicit",
+              "name": "guarded",
+              "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+            },
+            {
+              "binder": "explicit",
+              "name": "guarded_subset",
+              "type": "guarded ⊆ reports"
+            },
+            {
+              "binder": "explicit",
+              "name": "forest",
+              "type": "(SpanningTreesIsometricSubgraphsNetwork.intervalGraph guarded).IsAcyclic"
+            },
+            {
+              "binder": "explicit",
+              "name": "full",
+              "type": "(0, Fin.last n) ∈ guarded"
+            }
+          ],
+          "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.mk",
+          "type": "(n : ℕ) →\n  2 ≤ n →\n    (reports : Finset (Fin (n + 1) × Fin (n + 1))) →\n      (∀ e ∈ reports, e.1 < e.2) →\n        (SpanningTreesIsometricSubgraphsNetwork.intervalGraph reports).Connected →\n          (width : Fin (n + 1) × Fin (n + 1) → ℝ) →\n            (∀ e ∈ reports, 0 < width e) →\n              (guarded : Finset (Fin (n + 1) × Fin (n + 1))) →\n                guarded ⊆ reports →\n                  (SpanningTreesIsometricSubgraphsNetwork.intervalGraph guarded).IsAcyclic →\n                    (0, Fin.last n) ∈ guarded → SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.two_le",
+          "type": "2 ≤ n"
+        },
+        {
+          "binder": "explicit",
+          "name": "reports",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.reports",
+          "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+        },
+        {
+          "binder": "explicit",
+          "name": "lt",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.lt",
+          "type": "∀ e ∈ reports, e.1 < e.2"
+        },
+        {
+          "binder": "explicit",
+          "name": "connected",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.connected",
+          "type": "(SpanningTreesIsometricSubgraphsNetwork.intervalGraph reports).Connected"
+        },
+        {
+          "binder": "explicit",
+          "name": "width",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.width",
+          "type": "Fin (n + 1) × Fin (n + 1) → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "width_pos",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.width_pos",
+          "type": "∀ e ∈ reports, 0 < width e"
+        },
+        {
+          "binder": "explicit",
+          "name": "guarded",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.guarded",
+          "type": "Finset (Fin (n + 1) × Fin (n + 1))"
+        },
+        {
+          "binder": "explicit",
+          "name": "guarded_subset",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.guarded_subset",
+          "type": "guarded ⊆ reports"
+        },
+        {
+          "binder": "explicit",
+          "name": "forest",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.forest",
+          "type": "(SpanningTreesIsometricSubgraphsNetwork.intervalGraph guarded).IsAcyclic"
+        },
+        {
+          "binder": "explicit",
+          "name": "full",
+          "projection": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.full",
+          "type": "(0, Fin.last n) ∈ guarded"
+        }
+      ],
+      "kind": "structure",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.HasMatchingCrossings",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → Prop",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  (∀ (e : { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }),\n      ∃! f : { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }, I.crossingGraph.Adj e f) ∨\n    Subsingleton { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.IsAtomicOrGuarded",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → Prop",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) => ∀ e ∈ I.reports, ↑e.2 = ↑e.1 + 1 ∨ e ∈ I.guarded",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  ∀ e ∈ I.reports, (↑e.2 : ℕ) = (↑e.1 : ℕ) + 1 ∨ e ∈ I.guarded"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.IsConserved",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) → ((↥I.reports → ℝ) → Fin I.n → ℝ) → Prop",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (z : (↥I.reports → ℝ) → Fin I.n → ℝ) =>\n  ∀ (q : Fin I.n → ℝ) (η : ↥I.reports → ℝ),\n    I.IsNoise η →\n      ∀ (e : ↥I.reports),\n        ↑e ∈ I.guarded → SpanningTreesIsometricSubgraphsNetwork.intervalSum (z (I.observe q η)) ↑e = I.observe q η e",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (z : (↥I.reports → ℝ) → Fin I.n → ℝ) =>\n  ∀ (q : Fin I.n → ℝ) (η : ↥I.reports → ℝ),\n    I.IsNoise η →\n      ∀ (e : ↥I.reports),\n        (↑e : Fin (I.n + 1) × Fin (I.n + 1)) ∈ I.guarded →\n          SpanningTreesIsometricSubgraphsNetwork.intervalSum (z (I.observe q η)) (↑e : Fin (I.n + 1) × Fin (I.n + 1)) =\n            I.observe q η e"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.IsNoise",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) → (↥I.reports → ℝ) → Prop",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (η : ↥I.reports → ℝ) =>\n  ∀ (e : ↥I.reports), |η e| ≤ I.width ↑e",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (η : ↥I.reports → ℝ) =>\n  ∀ (e : ↥I.reports), |η e| ≤ I.width (↑e : Fin (I.n + 1) × Fin (I.n + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.IsUnitWidth",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → Prop",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) => ∀ e ∈ I.reports, I.width e = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.atomicGraph",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) →\n  Graph (SpanningTreesIsometricSubgraphsNetwork.intervalGraph I.guarded).ConnectedComponent (Sym2 (Fin (I.n + 1)))",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  Graph.map (SpanningTreesIsometricSubgraphsNetwork.intervalGraph I.guarded).connectedComponentMk\n    (Graph.ofSimpleGraph (SimpleGraph.pathGraph (I.n + 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.conservedError",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → EReal",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  ⨅ (z : (↥I.reports → ℝ) → Fin I.n → ℝ), ⨅ (_ : I.IsConserved z), I.worstError z"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.crossingGraph.eq_1",
+          "statement": "∀ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.crossingGraph = SimpleGraph.fromRel fun (e f : { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }) => (↑e : Fin (I.n + 1) × Fin (I.n + 1)).1 < (↑f : Fin (I.n + 1) × Fin (I.n + 1)).1 ∧ (↑f : Fin (I.n + 1) × Fin (I.n + 1)).1 < (↑e : Fin (I.n + 1) × Fin (I.n + 1)).2 ∧ (↑e : Fin (I.n + 1) × Fin (I.n + 1)).2 < (↑f : Fin (I.n + 1) × Fin (I.n + 1)).2"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.crossingGraph",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) →\n  SimpleGraph { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  SimpleGraph.fromRel fun (e f : { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }) =>\n    (↑e).1 < (↑f).1 ∧ (↑f).1 < (↑e).2 ∧ (↑e).2 < (↑f).2",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  SimpleGraph.fromRel fun (e f : { e : Fin (I.n + 1) × Fin (I.n + 1) // e ∈ I.guarded ∧ e ≠ (0, Fin.last I.n) }) =>\n    (↑e : Fin (I.n + 1) × Fin (I.n + 1)).1 < (↑f : Fin (I.n + 1) × Fin (I.n + 1)).1 ∧\n      (↑f : Fin (I.n + 1) × Fin (I.n + 1)).1 < (↑e : Fin (I.n + 1) × Fin (I.n + 1)).2 ∧\n        (↑e : Fin (I.n + 1) × Fin (I.n + 1)).2 < (↑f : Fin (I.n + 1) × Fin (I.n + 1)).2"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.linearError",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → EReal",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  ⨅ (z : (↥I.reports → ℝ) →ₗ[ℝ] Fin I.n → ℝ),\n    ⨅ (_ : I.IsConserved ⇑z ∧ ∀ (q : Fin I.n → ℝ), z (I.observe q 0) = q), I.worstError ⇑z",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) =>\n  ⨅ (z : (↥I.reports → ℝ) →ₗ[ℝ] Fin I.n → ℝ),\n    ⨅ (_ :\n      I.IsConserved (⇑z : (↥I.reports → ℝ) → Fin I.n → ℝ) ∧\n        ∀ (q : Fin I.n → ℝ), (z : (↥I.reports → ℝ) → Fin I.n → ℝ) (I.observe q 0) = q),\n      I.worstError (⇑z : (↥I.reports → ℝ) → Fin I.n → ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.observe",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) → (Fin I.n → ℝ) → (↥I.reports → ℝ) → ↥I.reports → ℝ",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (q : Fin I.n → ℝ) (η : ↥I.reports → ℝ)\n    (e : ↥I.reports) =>\n  SpanningTreesIsometricSubgraphsNetwork.intervalSum q ↑e + η e",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (q : Fin I.n → ℝ) (η : ↥I.reports → ℝ)\n    (e : ↥I.reports) =>\n  SpanningTreesIsometricSubgraphsNetwork.intervalSum q (↑e : Fin (I.n + 1) × Fin (I.n + 1)) + η e"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.price",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance → EReal",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) => I.linearError / I.conservedError"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.worstError",
+      "type": "(I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) → ((↥I.reports → ℝ) → Fin I.n → ℝ) → EReal",
+      "value": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (z : (↥I.reports → ℝ) → Fin I.n → ℝ) =>\n  ⨆ (q : Fin I.n → ℝ), ⨆ (η : ↥I.reports → ℝ), ⨆ (_ : I.IsNoise η), ⨆ (r : Fin I.n), ↑|z (I.observe q η) r - q r|",
+      "value_typed": "fun (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance) (z : (↥I.reports → ℝ) → Fin I.n → ℝ) =>\n  ⨆ (q : Fin I.n → ℝ),\n    ⨆ (η : ↥I.reports → ℝ), ⨆ (_ : I.IsNoise η), ⨆ (r : Fin I.n), (↑|z (I.observe q η) r - q r| : EReal)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.adhesion",
+      "type": "{α : Type} → {m : ℕ} → (Fin m → Set α) → ℕ",
+      "value": "fun {α : Type} {m : ℕ} (X : Fin m → Set α) =>\n  Finset.univ.sup fun (j : Fin m) => if h : ↑j + 1 < m then (X j ∩ X ⟨↑j + 1, h⟩).ncard else 0",
+      "value_typed": "fun {α : Type} {m : ℕ} (X : Fin m → Set α) =>\n  Finset.univ.sup fun (j : Fin m) => if h : (↑j : ℕ) + 1 < m then (X j ∩ X ⟨(↑j : ℕ) + 1, h⟩).ncard else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.apexClass.eq_1",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.apexClass 0 x_2 = SpanningTreesIsometricSubgraphsNetwork.classV 0 x_2"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.apexClass.eq_2",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1) (k : ℕ), SpanningTreesIsometricSubgraphsNetwork.apexClass k.succ x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ ∀ (B : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.IsBlock B x_2 → ∃ v ∈ B.vertexSet, SpanningTreesIsometricSubgraphsNetwork.apexClass k (B.deleteVerts {v}))"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.apexClass",
+      "type": "ℕ → SpanningTreesIsometricSubgraphsNetwork.GraphClass",
+      "value": "fun (x : ℕ) (x_1 x_2 : Type) (x_3 : Graph x_1 x_2) =>\n  Nat.brecOn (motive := fun (x : ℕ) => (x x_4 : Type) → Graph x x_4 → Prop) x\n    SpanningTreesIsometricSubgraphsNetwork.apexClass._f x_1 x_2 x_3"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.classPrice",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass → EReal",
+      "value": "fun (C : SpanningTreesIsometricSubgraphsNetwork.GraphClass) =>\n  max 0\n    (⨆ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance),\n      ⨆ (_ : C (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph)), I.price)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.classU.eq_1",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.classU 0 x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ x_2.toSimpleGraph.IsAcyclic)"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.classU.eq_2",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1) (k : ℕ), SpanningTreesIsometricSubgraphsNetwork.classU k.succ x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ ∀ (B : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.IsBlock B x_2 → SpanningTreesIsometricSubgraphsNetwork.classU k B ∨ ∃ (i : ℕ) (j : ℕ) (_ : i + j + 1 ≤ k + 1), SpanningTreesIsometricSubgraphsNetwork.IsExpansionOver (SpanningTreesIsometricSubgraphsNetwork.classU i) (SpanningTreesIsometricSubgraphsNetwork.classU j) B)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.classU",
+      "type": "ℕ → SpanningTreesIsometricSubgraphsNetwork.GraphClass",
+      "value": "fun (a : ℕ) ⦃α β : Type⦄ (a_1 : Graph α β) => SpanningTreesIsometricSubgraphsNetwork.classU._unary ⟨a, ⟨α, ⟨β, a_1⟩⟩⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.classV.eq_1",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.classV 0 x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinor (Graph.ofSimpleGraph ⊤) x_2)"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.classV.eq_2",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1) (k : ℕ), SpanningTreesIsometricSubgraphsNetwork.classV k.succ x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ ∀ (B : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.IsBlock B x_2 → SpanningTreesIsometricSubgraphsNetwork.classV k B ∨ ∃ (i : ℕ) (j : ℕ) (_ : i + j + 1 ≤ k + 1), SpanningTreesIsometricSubgraphsNetwork.IsExpansionOver (SpanningTreesIsometricSubgraphsNetwork.classV i) (SpanningTreesIsometricSubgraphsNetwork.classU j) B ∨ SpanningTreesIsometricSubgraphsNetwork.IsExpansionOver (SpanningTreesIsometricSubgraphsNetwork.classU i) (SpanningTreesIsometricSubgraphsNetwork.classV j) B)"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.classV",
+      "type": "ℕ → SpanningTreesIsometricSubgraphsNetwork.GraphClass",
+      "value": "fun (a : ℕ) ⦃α β : Type⦄ (a_1 : Graph α β) => SpanningTreesIsometricSubgraphsNetwork.classV._unary ⟨a, ⟨α, ⟨β, a_1⟩⟩⟩"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.contractEdge",
+      "type": "{α β : Type} → Graph α β → α → α → Graph α β",
+      "value": "fun {α β : Type} (G : Graph α β) (x y : α) =>\n  (Graph.map (Function.update id y x) G).deleteEdges\n    {e : β | ∃ (v : α), (Graph.map (Function.update id y x) G).IsLoopAt e v}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.crossingPrice",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass → {W : Type} → SimpleGraph W → EReal",
+      "value": "fun (C : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} (J : SimpleGraph W) =>\n  max 0\n    (⨆ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance),\n      ⨆ (_ : C (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ I.crossingGraph.IsContained J),\n        I.price)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.decoratedLadder",
+      "type": "ℕ → Graph (List Bool × Fin 4) (Sym2 (List Bool × Fin 4))",
+      "value": "fun (h : ℕ) =>\n  (Graph.ofSimpleGraph SpanningTreesIsometricSubgraphsNetwork.infiniteLadder).induce\n    {v : List Bool × Fin 4 | v.1.length ≤ h}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamond",
+      "type": "ℕ →\n  Graph SpanningTreesIsometricSubgraphsNetwork.DiamondVertex (Sym2 SpanningTreesIsometricSubgraphsNetwork.DiamondVertex)",
+      "value": "fun (h : ℕ) =>\n  (Graph.ofSimpleGraph\n        (SimpleGraph.fromRel fun (x y : SpanningTreesIsometricSubgraphsNetwork.DiamondVertex) =>\n          ∃ (w : List (Bool × Bool)),\n            w.length = h ∧\n              x = SpanningTreesIsometricSubgraphsNetwork.diamondStart w ∧\n                y = SpanningTreesIsometricSubgraphsNetwork.diamondStop w)).induce\n    ({SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.source,\n        SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.sink} ∪\n      {v : SpanningTreesIsometricSubgraphsNetwork.DiamondVertex |\n        ∃ (w : List (Bool × Bool)) (b : Bool),\n          w.length < h ∧ v = SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.mid w b})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → EReal"
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamondHeight",
+      "type": "⦃α β : Type⦄ → Graph α β → EReal",
+      "value": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (h : ℕ),\n    ⨆ (_ :\n      h = 0 ∨\n        SpanningTreesIsometricSubgraphsNetwork.IsMinor (SpanningTreesIsometricSubgraphsNetwork.diamond h)\n          (SpanningTreesIsometricSubgraphsNetwork.simplification G)),\n      ↑h",
+      "value_typed": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (h : ℕ),\n    ⨆ (_ :\n      h = 0 ∨\n        SpanningTreesIsometricSubgraphsNetwork.IsMinor (SpanningTreesIsometricSubgraphsNetwork.diamond h)\n          (SpanningTreesIsometricSubgraphsNetwork.simplification G)),\n      (↑h : EReal)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStart.eq_1",
+          "statement": "SpanningTreesIsometricSubgraphsNetwork.diamondStart [] = SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.source"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStart.eq_2",
+          "statement": "∀ (fst : Bool) (w : List (Bool × Bool)), SpanningTreesIsometricSubgraphsNetwork.diamondStart ((fst, false) :: w) = SpanningTreesIsometricSubgraphsNetwork.diamondStart w"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStart.eq_3",
+          "statement": "∀ (b : Bool) (w : List (Bool × Bool)), SpanningTreesIsometricSubgraphsNetwork.diamondStart ((b, true) :: w) = SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.mid w b"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStart",
+      "type": "List (Bool × Bool) → SpanningTreesIsometricSubgraphsNetwork.DiamondVertex",
+      "value": "fun (x : List (Bool × Bool)) => List.brecOn x SpanningTreesIsometricSubgraphsNetwork.diamondStart._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStop.eq_1",
+          "statement": "SpanningTreesIsometricSubgraphsNetwork.diamondStop [] = SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.sink"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStop.eq_2",
+          "statement": "∀ (fst : Bool) (w : List (Bool × Bool)), SpanningTreesIsometricSubgraphsNetwork.diamondStop ((fst, false) :: w) = SpanningTreesIsometricSubgraphsNetwork.DiamondVertex.mid w fst"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStop.eq_3",
+          "statement": "∀ (b : Bool) (w : List (Bool × Bool)), SpanningTreesIsometricSubgraphsNetwork.diamondStop ((b, true) :: w) = SpanningTreesIsometricSubgraphsNetwork.diamondStop w"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamondStop",
+      "type": "List (Bool × Bool) → SpanningTreesIsometricSubgraphsNetwork.DiamondVertex",
+      "value": "fun (x : List (Bool × Bool)) => List.brecOn x SpanningTreesIsometricSubgraphsNetwork.diamondStop._f"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.expectedDist",
+      "type": "{α β : Type} → PMF (Graph α β) → (β → ℝ) → α → α → ℝ",
+      "value": "fun {α β : Type} (μ : PMF (Graph α β)) (ℓ : β → ℝ) (x y : α) =>\n  ∑' (T : Graph α β), (μ T).toReal * SpanningTreesIsometricSubgraphsNetwork.pathDist T ℓ x y",
+      "value_typed": "fun {α β : Type} (μ : PMF (Graph α β)) (ℓ : β → ℝ) (x y : α) =>\n  ∑' (T : Graph α β), ((μ : Graph α β → ENNReal) T).toReal * SpanningTreesIsometricSubgraphsNetwork.pathDist T ℓ x y"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.gradientSpace",
+      "type": "{α β : Type} → {G : Graph α β} → (↑G.edgeSet → α) → (↑G.edgeSet → α) → Submodule ℝ (↑G.edgeSet → ℝ)",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} → ((↑G.edgeSet : Type) → α) → ((↑G.edgeSet : Type) → α) → Submodule ℝ ((↑G.edgeSet : Type) → ℝ)",
+      "value": "fun {α β : Type} {G : Graph α β} (tl hd : ↑G.edgeSet → α) =>\n  (LinearMap.pi fun (e : ↑G.edgeSet) => LinearMap.proj (hd e) - LinearMap.proj (tl e)).range",
+      "value_typed": "fun {α β : Type} {G : Graph α β} (tl hd : (↑G.edgeSet : Type) → α) =>\n  (LinearMap.pi fun (e : (↑G.edgeSet : Type)) => LinearMap.proj (hd e) - LinearMap.proj (tl e)).range"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.incidence",
+      "type": "{α β : Type} → {G : Graph α β} → (↑G.edgeSet → α) → (↑G.edgeSet → α) → Matrix ↑G.vertexSet ↑G.edgeSet ℝ",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} →\n    ((↑G.edgeSet : Type) → α) → ((↑G.edgeSet : Type) → α) → Matrix (↑G.vertexSet : Type) (↑G.edgeSet : Type) ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} (tl hd : ↑G.edgeSet → α) (v : ↑G.vertexSet) (e : ↑G.edgeSet) =>\n  (if hd e = ↑v then 1 else 0) - if tl e = ↑v then 1 else 0",
+      "value_typed": "fun {α β : Type} {G : Graph α β} (tl hd : (↑G.edgeSet : Type) → α) (v : (↑G.vertexSet : Type))\n    (e : (↑G.edgeSet : Type)) =>\n  (if hd e = (↑v : α) then 1 else 0) - if tl e = (↑v : α) then 1 else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.infiniteLadder.eq_1",
+          "statement": "SpanningTreesIsometricSubgraphsNetwork.infiniteLadder = SimpleGraph.fromRel fun (x y : List Bool × Fin 4) => x.1 = y.1 ∨ x.2 = y.2 ∧ (x.2 = 0 ∨ x.2 = 1) ∧ ∃ (b : Bool), y.1 = b :: x.1"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.infiniteLadder",
+      "type": "SimpleGraph (List Bool × Fin 4)",
+      "value": "SimpleGraph.fromRel fun (x y : List Bool × Fin 4) =>\n  x.1 = y.1 ∨ x.2 = y.2 ∧ (x.2 = 0 ∨ x.2 = 1) ∧ ∃ (b : Bool), y.1 = b :: x.1"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.intervalGraph",
+      "type": "{n : ℕ} → Finset (Fin (n + 1) × Fin (n + 1)) → SimpleGraph (Fin (n + 1))",
+      "value": "fun {n : ℕ} (S : Finset (Fin (n + 1) × Fin (n + 1))) => SimpleGraph.fromRel fun (i j : Fin (n + 1)) => (i, j) ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.intervalSum",
+      "type": "{n : ℕ} → (Fin n → ℝ) → Fin (n + 1) × Fin (n + 1) → ℝ",
+      "value": "fun {n : ℕ} (q : Fin n → ℝ) (e : Fin (n + 1) × Fin (n + 1)) => ∑ r : Fin n, if ↑e.1 ≤ ↑r ∧ ↑r < ↑e.2 then q r else 0",
+      "value_typed": "fun {n : ℕ} (q : Fin n → ℝ) (e : Fin (n + 1) × Fin (n + 1)) =>\n  ∑ r : Fin n, if (↑e.1 : ℕ) ≤ (↑r : ℕ) ∧ (↑r : ℕ) < (↑e.2 : ℕ) then q r else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.matchingNumber",
+      "type": "{W : Type} → SimpleGraph W → ℕ",
+      "value": "fun {W : Type} (J : SimpleGraph W) => sSup {m : ℕ | ∃ (M : J.Subgraph), M.IsMatching ∧ M.edgeSet.ncard = m}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+      "type": "{α β : Type} → {G : Graph α β} → (β → ℝ) → (↑G.edgeSet → ℝ) → ℝ",
+      "type_typed": "{α β : Type} → {G : Graph α β} → (β → ℝ) → ((↑G.edgeSet : Type) → ℝ) → ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} (ℓ : β → ℝ) (x : ↑G.edgeSet → ℝ) => ⨆ (e : ↑G.edgeSet), |x e| / ℓ ↑e",
+      "value_typed": "fun {α β : Type} {G : Graph α β} (ℓ : β → ℝ) (x : (↑G.edgeSet : Type) → ℝ) =>\n  ⨆ (e : (↑G.edgeSet : Type)), |x e| / ℓ (↑e : β)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.operatorNorm",
+      "type": "{α β : Type} → {G : Graph α β} → (β → ℝ) → ((↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ) → ℝ",
+      "type_typed": "{α β : Type} → {G : Graph α β} → (β → ℝ) → (((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) → ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} (ℓ : β → ℝ) (P : (↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ) =>\n  sInf\n    {c : ℝ |\n      0 ≤ c ∧\n        ∀ (x : ↑G.edgeSet → ℝ),\n          SpanningTreesIsometricSubgraphsNetwork.maxNorm ℓ (P x) ≤\n            c * SpanningTreesIsometricSubgraphsNetwork.maxNorm ℓ x}",
+      "value_typed": "fun {α β : Type} {G : Graph α β} (ℓ : β → ℝ) (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) =>\n  sInf\n    {c : ℝ |\n      0 ≤ c ∧\n        ∀ (x : (↑G.edgeSet : Type) → ℝ),\n          SpanningTreesIsometricSubgraphsNetwork.maxNorm ℓ\n              ((P : ((↑G.edgeSet : Type) → ℝ) → (↑G.edgeSet : Type) → ℝ) x) ≤\n            c * SpanningTreesIsometricSubgraphsNetwork.maxNorm ℓ x}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass.eq_1",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass 0 x_2 = SpanningTreesIsometricSubgraphsNetwork.classV 0 x_2"
+        },
+        {
+          "name": "SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass.eq_2",
+          "statement": "∀ (x x_1 : Type) (x_2 : Graph x x_1) (k : ℕ), SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass k.succ x_2 = (SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless x_2 ∧ ∀ (B : Graph x x_1), SpanningTreesIsometricSubgraphsNetwork.IsBlock B x_2 → SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass k B ∨ ∃ (x_3 : x) (p : List (x_1 × x)) (y : x), SpanningTreesIsometricSubgraphsNetwork.IsPath B x_3 p y ∧ SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass k (B.deleteVerts {v : x | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport x_3 p}))"
+        }
+      ],
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass",
+      "type": "ℕ → SpanningTreesIsometricSubgraphsNetwork.GraphClass",
+      "value": "fun (x : ℕ) (x_1 x_2 : Type) (x_3 : Graph x_1 x_2) =>\n  Nat.brecOn (motive := fun (x : ℕ) => (x x_4 : Type) → Graph x x_4 → Prop) x\n    SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass._f x_1 x_2 x_3"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.pathDist",
+      "type": "{α β : Type} → Graph α β → (β → ℝ) → α → α → ℝ",
+      "value": "fun {α β : Type} (G : Graph α β) (ℓ : β → ℝ) (x y : α) =>\n  sInf\n    {r : ℝ |\n      ∃ (p : List (β × α)),\n        SpanningTreesIsometricSubgraphsNetwork.IsWalk G x p y ∧\n          r = SpanningTreesIsometricSubgraphsNetwork.walkLength ℓ p}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+      "type": "{α β : Type} → Graph α β → ℕ",
+      "value": "fun {α β : Type} (G : Graph α β) =>\n  sInf\n    {w : ℕ |\n      ∃ (m : ℕ) (X : Fin m → Set α),\n        SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X ∧\n          w = (Finset.univ.sup fun (j : Fin m) => (X j).ncard) - 1}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.projectionNorm",
+      "type": "{α β : Type} → Graph α β → (β → ℝ) → ℝ",
+      "value": "fun {α β : Type} (G : Graph α β) (ℓ : β → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (tl : ↑G.edgeSet → α) (hd : ↑G.edgeSet → α),\n        SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd ∧\n          ∃ (P : (↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ),\n            SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧\n              r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P}",
+      "value_typed": "fun {α β : Type} (G : Graph α β) (ℓ : β → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (tl : (↑G.edgeSet : Type) → α) (hd : (↑G.edgeSet : Type) → α),\n        SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd ∧\n          ∃ (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ),\n            SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧\n              r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.projectionNormSup",
+      "type": "⦃α β : Type⦄ → Graph α β → EReal",
+      "value": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (ℓ : β → ℝ), ⨆ (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e), ↑(SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ)",
+      "value_typed": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (ℓ : β → ℝ),\n    ⨆ (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e), (↑(SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ) : EReal)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.routingCost",
+      "type": "{α β : Type} →\n  {G : Graph α β} → [Fintype ↑G.edgeSet] → (β → ℝ) → (↑G.edgeSet → α) → (↑G.edgeSet → α) → (↑G.vertexSet → ℝ) → ℝ",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} →\n    [Fintype (↑G.edgeSet : Type)] →\n      (β → ℝ) → ((↑G.edgeSet : Type) → α) → ((↑G.edgeSet : Type) → α) → ((↑G.vertexSet : Type) → ℝ) → ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} [Fintype ↑G.edgeSet] (ℓ : β → ℝ) (tl hd : ↑G.edgeSet → α) (b : ↑G.vertexSet → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (f : ↑G.edgeSet → ℝ),\n        (SpanningTreesIsometricSubgraphsNetwork.incidence tl hd).mulVec f = b ∧\n          r = SpanningTreesIsometricSubgraphsNetwork.sumNorm ℓ f}",
+      "value_typed": "fun {α β : Type} {G : Graph α β} [Fintype (↑G.edgeSet : Type)] (ℓ : β → ℝ) (tl hd : (↑G.edgeSet : Type) → α)\n    (b : (↑G.vertexSet : Type) → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (f : (↑G.edgeSet : Type) → ℝ),\n        (SpanningTreesIsometricSubgraphsNetwork.incidence tl hd).mulVec f = b ∧\n          r = SpanningTreesIsometricSubgraphsNetwork.sumNorm ℓ f}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+      "type": "{α β : Type} →\n  {G : Graph α β} →\n    [inst : Fintype ↑G.vertexSet] →\n      [Fintype ↑G.edgeSet] →\n        (β → ℝ) →\n          (↑G.edgeSet → α) →\n            (↑G.edgeSet → α) → (↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ) → ℝ",
+      "type_typed": "{α β : Type} →\n  {G : Graph α β} →\n    [inst : Fintype (↑G.vertexSet : Type)] →\n      [Fintype (↑G.edgeSet : Type)] →\n        (β → ℝ) →\n          ((↑G.edgeSet : Type) → α) →\n            ((↑G.edgeSet : Type) → α) →\n              (↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) → ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} [Fintype ↑G.vertexSet] [Fintype ↑G.edgeSet] (ℓ : β → ℝ) (tl hd : ↑G.edgeSet → α)\n    (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (b : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G)),\n        b ≠ 0 ∧\n          r =\n            SpanningTreesIsometricSubgraphsNetwork.sumNorm ℓ (Q b) /\n              SpanningTreesIsometricSubgraphsNetwork.routingCost ℓ tl hd ↑b}",
+      "value_typed": "fun {α β : Type} {G : Graph α β} [Fintype (↑G.vertexSet : Type)] [Fintype (↑G.edgeSet : Type)] (ℓ : β → ℝ)\n    (tl hd : (↑G.edgeSet : Type) → α)\n    (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ) =>\n  sSup\n    {r : ℝ |\n      ∃ (b : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G)),\n        b ≠ 0 ∧\n          r =\n            SpanningTreesIsometricSubgraphsNetwork.sumNorm ℓ\n                ((Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) → (↑G.edgeSet : Type) → ℝ) b) /\n              SpanningTreesIsometricSubgraphsNetwork.routingCost ℓ tl hd (↑b : (↑G.vertexSet : Type) → ℝ)}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.simplification",
+      "type": "{α β : Type} → (G : Graph α β) → Graph (↑G.vertexSet) (Sym2 ↑G.vertexSet)",
+      "type_typed": "{α β : Type} → (G : Graph α β) → Graph (↑G.vertexSet : Type) (Sym2 (↑G.vertexSet : Type))",
+      "value": "fun {α β : Type} (G : Graph α β) => Graph.ofSimpleGraph G.toSimpleGraph"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+      "type": "{α β : Type} → Graph α β → (β → ℝ) → PMF (Graph α β) → ℝ",
+      "value": "fun {α β : Type} (G : Graph α β) (ℓ : β → ℝ) (μ : PMF (Graph α β)) =>\n  if G.edgeSet = ∅ then 1\n  else\n    sSup\n      {r : ℝ |\n        ∃ (e : β) (x : α) (y : α),\n          G.IsLink e x y ∧ r = SpanningTreesIsometricSubgraphsNetwork.expectedDist μ ℓ x y / ℓ e}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice",
+      "type": "⦃α β : Type⦄ → Graph α β → EReal",
+      "value": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  max 0\n    (⨆ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance),\n      ⨆ (_ :\n        I.IsUnitWidth ∧\n          SpanningTreesIsometricSubgraphsNetwork.IsSubdivision\n            (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) G),\n        I.price)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.sumNorm",
+      "type": "{α β : Type} → {G : Graph α β} → [Fintype ↑G.edgeSet] → (β → ℝ) → (↑G.edgeSet → ℝ) → ℝ",
+      "type_typed": "{α β : Type} → {G : Graph α β} → [Fintype (↑G.edgeSet : Type)] → (β → ℝ) → ((↑G.edgeSet : Type) → ℝ) → ℝ",
+      "value": "fun {α β : Type} {G : Graph α β} [Fintype ↑G.edgeSet] (ℓ : β → ℝ) (f : ↑G.edgeSet → ℝ) => ∑ e : ↑G.edgeSet, ℓ ↑e * |f e|",
+      "value_typed": "fun {α β : Type} {G : Graph α β} [Fintype (↑G.edgeSet : Type)] (ℓ : β → ℝ) (f : (↑G.edgeSet : Type) → ℝ) =>\n  ∑ e : (↑G.edgeSet : Type), ℓ (↑e : β) * |f e|"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.supOver",
+      "type": "SpanningTreesIsometricSubgraphsNetwork.GraphClass → (⦃α β : Type⦄ → Graph α β → EReal) → EReal",
+      "value": "fun (C : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (f : ⦃α β : Type⦄ → Graph α β → EReal) =>\n  sSup {r : EReal | ∃ (α : Type) (β : Type) (G : Graph α β), C G ∧ r = f G}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.treeStretch",
+      "type": "{α β : Type} → Graph α β → (β → ℝ) → ℝ",
+      "value": "fun {α β : Type} (G : Graph α β) (ℓ : β → ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (μ : PMF (Graph α β)),\n        SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ r = SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ}"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.treeStretchSup",
+      "type": "⦃α β : Type⦄ → Graph α β → EReal",
+      "value": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (ℓ : β → ℝ), ⨆ (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e), ↑(SpanningTreesIsometricSubgraphsNetwork.treeStretch G ℓ)",
+      "value_typed": "fun ⦃α β : Type⦄ (G : Graph α β) =>\n  ⨆ (ℓ : β → ℝ), ⨆ (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e), (↑(SpanningTreesIsometricSubgraphsNetwork.treeStretch G ℓ) : EReal)"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.walkLength",
+      "type": "{α β : Type} → (β → ℝ) → List (β × α) → ℝ",
+      "value": "fun {α β : Type} (ℓ : β → ℝ) (p : List (β × α)) => (List.map (fun (a : β × α) => ℓ a.1) p).sum"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.walkSupport",
+      "type": "{α β : Type} → α → List (β × α) → List α",
+      "value": "fun {α β : Type} (x : α) (p : List (β × α)) => x :: List.map Prod.snd p"
+    },
+    {
+      "kind": "def",
+      "name": "SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands",
+      "type": "{α β : Type} → (G : Graph α β) → [Fintype ↑G.vertexSet] → Submodule ℝ (↑G.vertexSet → ℝ)",
+      "type_typed": "{α β : Type} → (G : Graph α β) → [Fintype (↑G.vertexSet : Type)] → Submodule ℝ ((↑G.vertexSet : Type) → ℝ)",
+      "value": "fun {α β : Type} (G : Graph α β) [Fintype ↑G.vertexSet] => (∑ v : ↑G.vertexSet, LinearMap.proj v).ker",
+      "value_typed": "fun {α β : Type} (G : Graph α β) [Fintype (↑G.vertexSet : Type)] => (∑ v : (↑G.vertexSet : Type), LinearMap.proj v).ker"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.conservedError",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.linearError",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.price",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.worstError",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.adhesion",
+      "details": [
+        "Finset.sup",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.classPrice",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossingPrice",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamondHeight",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.expectedDist",
+      "details": [
+        "ENNReal.toReal",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "details": [
+        "Real.log",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.matchingNumber",
+      "details": [
+        "Set.ncard",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.operatorNorm",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathDist",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+      "details": [
+        "Finset.sup",
+        "InfSet.sInf",
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNorm",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNormSup",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingCost",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.supOver",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretch",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretchSup",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV",
+      "statement": "∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.apexClass k G → SpanningTreesIsometricSubgraphsNetwork.classV k G",
+      "statement_sha256": "f4c2fbfb1b5f817b256757b29355d9a083e3c49d349928e4bcbf03318d6539b9"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+      "statement": "∀ (a i m : ℕ) {α β : Type} (G : Graph α β) (X : Fin m → Set α), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → 1 ≤ a → SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X → SpanningTreesIsometricSubgraphsNetwork.adhesion X ≤ a → ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classU i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classU (i + a - 1) G) ∧ ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classV i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classV (i + a - 1) G)",
+      "statement_sha256": "bfe6038a0a6e4c31d3eb57d3654a2d5f74c26ca18c8c6674cb4af9f41aee006b"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+      "statement": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → (SpanningTreesIsometricSubgraphsNetwork.pathwidth G = 0 → SpanningTreesIsometricSubgraphsNetwork.classU 0 G) ∧ (∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G → SpanningTreesIsometricSubgraphsNetwork.classU p G) ∧ ∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.pathwidth G ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G ∧ SpanningTreesIsometricSubgraphsNetwork.classU p G ∧ (SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ (p - 1) ∧ 24003 ^ (p - 1) ≤ (10 ^ 5) ^ p)",
+      "statement_sha256": "0e9e24a33f4950c5ad1a55deff42ba4999d9b87d01a2d0a46b8da1cc32a070d8"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+      "statement": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤ → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ I.price) ∧ (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤ → ∀ (r : ℝ), ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ ↑r ≤ I.price)",
+      "statement_sha256": "066dc806eb003a2f2d93b738c13685991a164d6bf70dd8d73161666a4c91dc0c",
+      "statement_typed": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤ → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ I.price) ∧ (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤ → ∀ (r : ℝ), ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ (↑r : EReal) ≤ I.price)"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+      "statement": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ∧ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ∧ (SpanningTreesIsometricSubgraphsNetwork.classPrice CC = ⊤ ↔ SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤)",
+      "statement_sha256": "6a204d53a55ae0f4213eaa9cb9e5675e0af12158734d781d3be19d3541a78c28"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds",
+      "statement": "∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k ∧ 24003 ^ k ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ∧ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G))",
+      "statement_sha256": "babd1ab3d1d3b9859a2da39b3af1f856771886c6cfa79686902ade99d960b122"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed",
+      "statement": "∀ (k : ℕ), 1 ≤ k → (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classU k) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classV k)",
+      "statement_sha256": "3b0f7e158c59296415a7a2577bb6b2be8b24ccc4ef748413d9ac8199966d79bd"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors",
+      "statement": "∀ (k : ℕ) {α β : Type} (G : Graph α β), (∀ H ≤ G, (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU k H) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV k H)) ∧ ∀ (α' β' : Type) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU (2 * k) Z) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV (2 * k) Z)",
+      "statement_sha256": "a4b77a9d563435c68c64c9e566cca65a3b7a2361189d4556718880bdc132706a"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "statement": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ I.crossingGraph.IsContained J ∧ 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J)))) ≤ I.price",
+      "statement_sha256": "d60c41efc0d5e12175cb09316c332eb330707568afe33fbaacf7b3df68173533",
+      "statement_typed": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ I.crossingGraph.IsContained J ∧ 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal)) ≤ I.price"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "statement": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J)))) ≤ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ∧ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ≤ (10 ^ 5) ^ (k + 1) * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J))))",
+      "statement_sha256": "634561f492af67840adb34b672b61ae4cbed373d5f7d7ea750732c0822d2710a",
+      "statement_typed": "∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal)) ≤ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ∧ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ≤ (10 ^ 5) ^ (k + 1) * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal))"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.decorated_ladders",
+      "statement": "∀ (h : ℕ), SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ∧ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 8001 * 4002 ∧ SpanningTreesIsometricSubgraphsNetwork.diamondHeight (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 4 * 8001 * 4002 ∧ ∀ (r : ℕ), 3 * r ≤ h → ¬SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass r (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h)",
+      "statement_sha256": "82e78c0f14f1cc4e78a2be77d65d479fa154dd657d56efbfc84cbc41105a9d2d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → EReal"
+      ],
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained",
+      "statement": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → ∃ (d : ℕ), SpanningTreesIsometricSubgraphsNetwork.diamondHeight G = ↑d ∧ ∀ (h : ℕ), 1 ≤ h → (SpanningTreesIsometricSubgraphsNetwork.IsMinor (SpanningTreesIsometricSubgraphsNetwork.diamond h) (SpanningTreesIsometricSubgraphsNetwork.simplification G) ↔ h ≤ d)",
+      "statement_sha256": "0c04072e3486adb784de2eb5bd66e88e8928fa4b0b206d22c2f574fcb32924c1",
+      "statement_typed": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → ∃ (d : ℕ), SpanningTreesIsometricSubgraphsNetwork.diamondHeight G = (↑d : EReal) ∧ ∀ (h : ℕ), 1 ≤ h → (SpanningTreesIsometricSubgraphsNetwork.IsMinor (SpanningTreesIsometricSubgraphsNetwork.diamond h) (SpanningTreesIsometricSubgraphsNetwork.simplification G) ↔ h ≤ d)"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+      "statement": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G",
+      "statement_sha256": "53ef4e2d9585fbe41f658ff2fde1242606224b9e422502e3b2c1b26518be29b6"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "statement": "(∀ {α β : Type} (G X : Graph α β) (ℓ : β → ℝ) (A M : ℝ) (μX : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsConn X → SpanningTreesIsometricSubgraphsNetwork.IsIsometric X G ℓ → 1 ≤ A → 1 ≤ M → SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw X μX → SpanningTreesIsometricSubgraphsNetwork.stretch X ℓ μX ≤ A → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts X.vertexSet) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * A * M ∧ 8001 * A * M ≤ 10 ^ 5 * A * M ∧ PMF.map (fun (T : Graph α β) => X.restrict T.edgeSet) μ = μX) ∧ (∀ {α β : Type} (G : Graph α β) (ℓ : β → ℝ) (M : ℝ) (x y : α) (p : List (β × α)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsPath G x p y → SpanningTreesIsometricSubgraphsNetwork.walkLength ℓ p = SpanningTreesIsometricSubgraphsNetwork.pathDist G ℓ x y → 1 ≤ M → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts {v : α | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport x p}) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * M ∧ ∀ T ∈ μ.support, ∀ a ∈ p, a.1 ∈ T.edgeSet) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), (∀ H ≤ G, (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU k H) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV k H)) ∧ ∀ (α' β' : Type) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU (2 * k) Z) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV (2 * k) Z)) ∧ (∀ (k : ℕ), 1 ≤ k → (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classU k) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classV k)) ∧ (IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 Z} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 8 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 Z} 8) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k ∧ 24003 ^ k ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ∧ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G))) ∧ (∀ {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G) ∧ (∀ (k : ℕ) {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ min ((10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G)) ((10 ^ 5) ^ (2 * k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight Z)))) ∧ (∀ (a i m : ℕ) {α β : Type} (G : Graph α β) (X : Fin m → Set α), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → 1 ≤ a → SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X → SpanningTreesIsometricSubgraphsNetwork.adhesion X ≤ a → ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classU i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classU (i + a - 1) G) ∧ ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classV i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classV (i + a - 1) G)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → (SpanningTreesIsometricSubgraphsNetwork.pathwidth G = 0 → SpanningTreesIsometricSubgraphsNetwork.classU 0 G) ∧ (∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G → SpanningTreesIsometricSubgraphsNetwork.classU p G) ∧ ∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.pathwidth G ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G ∧ SpanningTreesIsometricSubgraphsNetwork.classU p G ∧ (SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ (p - 1) ∧ 24003 ^ (p - 1) ≤ (10 ^ 5) ^ p)) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.apexClass k G → SpanningTreesIsometricSubgraphsNetwork.classV k G) ∧ (∀ (h : ℕ), SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ∧ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 8001 * 4002 ∧ SpanningTreesIsometricSubgraphsNetwork.diamondHeight (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 4 * 8001 * 4002 ∧ ∀ (r : ℕ), 3 * r ≤ h → ¬SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass r (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G) ∧ (∀ {α β : Type} (G : Graph α β) [inst : Fintype ↑G.vertexSet] [inst_1 : Fintype ↑G.edgeSet] (ℓ : β → ℝ) (tl hd : ↑G.edgeSet → α), G.Loopless → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd → IsLeast {r : ℝ | ∃ (P : (↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧ r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ) ∧ IsLeast {r : ℝ | ∃ (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsLinearRouting tl hd Q ∧ r = SpanningTreesIsometricSubgraphsNetwork.routingRatio ℓ tl hd Q} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ∧ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ≤ 5 + 2 * SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ SpanningTreesIsometricSubgraphsNetwork.IsSubdivision (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ I.price ∧ (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 16 ≤ I.price) ∧ (∀ (k : ℕ) (KK : SpanningTreesIsometricSubgraphsNetwork.GraphClass), (∃ (α : Type) (β : Type) (G : Graph α β), KK G) → (∀ (α β : Type) (G : Graph α β), KK G → SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn G ∧ G.edgeSet.Nonempty) → [SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.treeStretchSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.projectionNormSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice < ⊤].TFAE) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J)))) ≤ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ∧ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ≤ (10 ^ 5) ^ (k + 1) * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J))))) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ∧ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ∧ (SpanningTreesIsometricSubgraphsNetwork.classPrice CC = ⊤ ↔ SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤)) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ I.crossingGraph.IsContained J ∧ 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ↑(Real.log (1 + ↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J)))) ≤ I.price) ∧ ∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤ → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ I.price) ∧ (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤ → ∀ (r : ℝ), ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ ↑r ≤ I.price)",
+      "statement_sha256": "5c4009a058dc0346e3a4567e6c2cfced5a006c32bcd7fe283e67f47f0e9eafc0",
+      "statement_typed": "(∀ {α β : Type} (G X : Graph α β) (ℓ : β → ℝ) (A M : ℝ) (μX : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsConn X → SpanningTreesIsometricSubgraphsNetwork.IsIsometric X G ℓ → 1 ≤ A → 1 ≤ M → SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw X μX → SpanningTreesIsometricSubgraphsNetwork.stretch X ℓ μX ≤ A → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts X.vertexSet) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * A * M ∧ 8001 * A * M ≤ 10 ^ 5 * A * M ∧ PMF.map (fun (T : Graph α β) => X.restrict T.edgeSet) μ = μX) ∧ (∀ {α β : Type} (G : Graph α β) (ℓ : β → ℝ) (M : ℝ) (x y : α) (p : List (β × α)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsPath G x p y → SpanningTreesIsometricSubgraphsNetwork.walkLength ℓ p = SpanningTreesIsometricSubgraphsNetwork.pathDist G ℓ x y → 1 ≤ M → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts {v : α | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport x p}) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * M ∧ ∀ T ∈ μ.support, ∀ a ∈ p, a.1 ∈ T.edgeSet) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), (∀ H ≤ G, (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU k H) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV k H)) ∧ ∀ (α' β' : Type) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.classU (2 * k) Z) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.classV (2 * k) Z)) ∧ (∀ (k : ℕ), 1 ≤ k → (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ (∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV k (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classU k) ∧ ¬SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed (SpanningTreesIsometricSubgraphsNetwork.classV k)) ∧ (IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 Z} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 8 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 Z} 8) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k ∧ 24003 ^ k ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ∧ 24003 ^ k * 16002 * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G))) ∧ (∀ {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G) ∧ (∀ (k : ℕ) {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ min ((10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G)) ((10 ^ 5) ^ (2 * k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight Z)))) ∧ (∀ (a i m : ℕ) {α β : Type} (G : Graph α β) (X : Fin m → Set α), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → 1 ≤ a → SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X → SpanningTreesIsometricSubgraphsNetwork.adhesion X ≤ a → ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classU i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classU (i + a - 1) G) ∧ ((∀ (j : Fin m), SpanningTreesIsometricSubgraphsNetwork.classV i (G.induce (X j))) → SpanningTreesIsometricSubgraphsNetwork.classV (i + a - 1) G)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → (SpanningTreesIsometricSubgraphsNetwork.pathwidth G = 0 → SpanningTreesIsometricSubgraphsNetwork.classU 0 G) ∧ (∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G → SpanningTreesIsometricSubgraphsNetwork.classU p G) ∧ ∀ (p : ℕ), 1 ≤ p → SpanningTreesIsometricSubgraphsNetwork.pathwidth G ≤ p → SpanningTreesIsometricSubgraphsNetwork.classU (p - 1) G ∧ SpanningTreesIsometricSubgraphsNetwork.classU p G ∧ (SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G ≤ 24003 ^ (p - 1) ∧ 24003 ^ (p - 1) ≤ (10 ^ 5) ^ p)) ∧ (∀ (k : ℕ) {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.apexClass k G → SpanningTreesIsometricSubgraphsNetwork.classV k G) ∧ (∀ (h : ℕ), SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ∧ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 8001 * 4002 ∧ SpanningTreesIsometricSubgraphsNetwork.diamondHeight (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h) ≤ 4 * 8001 * 4002 ∧ ∀ (r : ℕ), 3 * r ≤ h → ¬SpanningTreesIsometricSubgraphsNetwork.pathDeletionClass r (SpanningTreesIsometricSubgraphsNetwork.decoratedLadder h)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G) ∧ (∀ {α β : Type} (G : Graph α β) [inst : Fintype (↑G.vertexSet : Type)] [inst_1 : Fintype (↑G.edgeSet : Type)] (ℓ : β → ℝ) (tl hd : (↑G.edgeSet : Type) → α), G.Loopless → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd → IsLeast {r : ℝ | ∃ (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧ r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ) ∧ IsLeast {r : ℝ | ∃ (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsLinearRouting tl hd Q ∧ r = SpanningTreesIsometricSubgraphsNetwork.routingRatio ℓ tl hd Q} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ)) ∧ (∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ∧ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ≤ 5 + 2 * SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ SpanningTreesIsometricSubgraphsNetwork.IsSubdivision (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ I.price ∧ (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 16 ≤ I.price) ∧ (∀ (k : ℕ) (KK : SpanningTreesIsometricSubgraphsNetwork.GraphClass), (∃ (α : Type) (β : Type) (G : Graph α β), KK G) → (∀ (α β : Type) (G : Graph α β), KK G → SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn G ∧ G.edgeSet.Nonempty) → [SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.treeStretchSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.projectionNormSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice < ⊤].TFAE) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal)) ≤ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ∧ SpanningTreesIsometricSubgraphsNetwork.crossingPrice CC J ≤ (10 ^ 5) ^ (k + 1) * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal))) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ∧ SpanningTreesIsometricSubgraphsNetwork.classPrice CC ≤ (10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ∧ (SpanningTreesIsometricSubgraphsNetwork.classPrice CC = ⊤ ↔ SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤)) ∧ (∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) {W : Type} [Finite W] (J : SimpleGraph W), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty) → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ I.crossingGraph.IsContained J ∧ 1 / 18 * (1 + min (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) (↑(Real.log (1 + (↑(SpanningTreesIsometricSubgraphsNetwork.matchingNumber J) : ℝ))) : EReal)) ≤ I.price) ∧ ∀ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass), SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC → (∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) → CC (Graph.noEdge Set.univ Empty) → (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤ → ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ 1 / 18 * (1 + SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight) ≤ I.price) ∧ (SpanningTreesIsometricSubgraphsNetwork.supOver CC SpanningTreesIsometricSubgraphsNetwork.diamondHeight = ⊤ → ∀ (r : ℝ), ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ I.HasMatchingCrossings ∧ CC (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) ∧ (↑r : EReal) ≤ I.price)"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities",
+      "statement": "∀ (k : ℕ) (KK : SpanningTreesIsometricSubgraphsNetwork.GraphClass), (∃ (α : Type) (β : Type) (G : Graph α β), KK G) → (∀ (α β : Type) (G : Graph α β), KK G → SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn G ∧ G.edgeSet.Nonempty) → [SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.diamondHeight < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.treeStretchSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.projectionNormSup < ⊤, SpanningTreesIsometricSubgraphsNetwork.supOver KK SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice < ⊤].TFAE",
+      "statement_sha256": "a12c4d80ddc85bc9f7f71058bb41428b9e4c9b23d8cdf6669f93b9bc96adf707"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.isometric_extension",
+      "statement": "∀ {α β : Type} (G X : Graph α β) (ℓ : β → ℝ) (A M : ℝ) (μX : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsConn X → SpanningTreesIsometricSubgraphsNetwork.IsIsometric X G ℓ → 1 ≤ A → 1 ≤ M → SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw X μX → SpanningTreesIsometricSubgraphsNetwork.stretch X ℓ μX ≤ A → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts X.vertexSet) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * A * M ∧ 8001 * A * M ≤ 10 ^ 5 * A * M ∧ PMF.map (fun (T : Graph α β) => X.restrict T.edgeSet) μ = μX",
+      "statement_sha256": "515d6df00d406e7e58e974754499d0f3aaae7d1ad4b3390579120e3d06e0c3c0"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained",
+      "statement": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ (ℓ : β → ℝ), (∀ e ∈ G.edgeSet, 0 < ℓ e) → IsLeast {r : ℝ | ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ r = SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ} (SpanningTreesIsometricSubgraphsNetwork.treeStretch G ℓ)) ∧ ∃ (r : ℝ), SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G = ↑r",
+      "statement_sha256": "5fa731e2b91b30c73236fdf7e44bd61686d53da6aede249da49aa372bf669124",
+      "statement_typed": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ (ℓ : β → ℝ), (∀ e ∈ G.edgeSet, 0 < ℓ e) → IsLeast {r : ℝ | ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ r = SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ} (SpanningTreesIsometricSubgraphsNetwork.treeStretch G ℓ)) ∧ ∃ (r : ℝ), SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G = (↑r : EReal)"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds",
+      "statement": "∀ (k : ℕ) {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → (SpanningTreesIsometricSubgraphsNetwork.classU k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ (10 ^ 5) ^ k) ∧ (SpanningTreesIsometricSubgraphsNetwork.classV k G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ min ((10 ^ 5) ^ (k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G)) ((10 ^ 5) ^ (2 * k + 1) * (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight Z)))",
+      "statement_sha256": "51718a60c10886bc7940394164dd80b4360043682716363ce39e0abb8e56f9d8"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite",
+      "statement": "∀ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), 0 < I.conservedError ∧ I.conservedError ≤ I.linearError ∧ I.linearError < ⊤ ∧ 1 ≤ I.price ∧ I.price < ⊤",
+      "statement_sha256": "408d749c80333b3e60c46f4efb86beac4cf2d34c8a8231768bf4d89a532391fc"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.routing_duality",
+      "statement": "∀ {α β : Type} (G : Graph α β) [inst : Fintype ↑G.vertexSet] [inst_1 : Fintype ↑G.edgeSet] (ℓ : β → ℝ) (tl hd : ↑G.edgeSet → α), G.Loopless → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd → IsLeast {r : ℝ | ∃ (P : (↑G.edgeSet → ℝ) →ₗ[ℝ] ↑G.edgeSet → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧ r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ) ∧ IsLeast {r : ℝ | ∃ (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] ↑G.edgeSet → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsLinearRouting tl hd Q ∧ r = SpanningTreesIsometricSubgraphsNetwork.routingRatio ℓ tl hd Q} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ)",
+      "statement_sha256": "a908472408fae19e06c2346097ea8cfeb75c9f64a75fa1c902d44d90e83415a0",
+      "statement_typed": "∀ {α β : Type} (G : Graph α β) [inst : Fintype (↑G.vertexSet : Type)] [inst_1 : Fintype (↑G.edgeSet : Type)] (ℓ : β → ℝ) (tl hd : (↑G.edgeSet : Type) → α), G.Loopless → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd → IsLeast {r : ℝ | ∃ (P : ((↑G.edgeSet : Type) → ℝ) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsGradientProjection tl hd P ∧ r = SpanningTreesIsometricSubgraphsNetwork.operatorNorm ℓ P} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ) ∧ IsLeast {r : ℝ | ∃ (Q : ↥(SpanningTreesIsometricSubgraphsNetwork.zeroSumDemands G) →ₗ[ℝ] (↑G.edgeSet : Type) → ℝ), SpanningTreesIsometricSubgraphsNetwork.IsLinearRouting tl hd Q ∧ r = SpanningTreesIsometricSubgraphsNetwork.routingRatio ℓ tl hd Q} (SpanningTreesIsometricSubgraphsNetwork.projectionNorm G ℓ)"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension",
+      "statement": "∀ {α β : Type} (G : Graph α β) (ℓ : β → ℝ) (M : ℝ) (x y : α) (p : List (β × α)), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → (∀ e ∈ G.edgeSet, 0 < ℓ e) → SpanningTreesIsometricSubgraphsNetwork.IsPath G x p y → SpanningTreesIsometricSubgraphsNetwork.walkLength ℓ p = SpanningTreesIsometricSubgraphsNetwork.pathDist G ℓ x y → 1 ≤ M → (∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts {v : α | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport x p}) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M) → ∃ (μ : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw G μ ∧ SpanningTreesIsometricSubgraphsNetwork.stretch G ℓ μ ≤ 8001 * M ∧ ∀ T ∈ μ.support, ∀ a ∈ p, a.1 ∈ T.edgeSet",
+      "statement_sha256": "ab9730d44c90e657150205f83f3aaa4d1ef89000bec48faaa0d104a7df4c97db"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+      "statement": "IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classU 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classU 1 Z} 7 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (G : Graph α β) (e : β) (x : α) (y : α), G.vertexSet.ncard = m ∧ G.IsLink e x y ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 (SpanningTreesIsometricSubgraphsNetwork.contractEdge G x y)} 8 ∧ IsLeast {m : ℕ | ∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β'), G.vertexSet.ncard = m ∧ SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G ∧ SpanningTreesIsometricSubgraphsNetwork.classV 1 G ∧ ¬SpanningTreesIsometricSubgraphsNetwork.classV 1 Z} 8",
+      "statement_sha256": "15b4cca38c1216116567281a3b20b328c2f8a42dba7e5b88eeb2defe420bf66c"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone",
+      "statement": "∀ {α β α' β' : Type} (G : Graph α β) (Z : Graph α' β'), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → SpanningTreesIsometricSubgraphsNetwork.IsConn Z → Z.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G → SpanningTreesIsometricSubgraphsNetwork.treeStretchSup Z ≤ SpanningTreesIsometricSubgraphsNetwork.treeStretchSup G",
+      "statement_sha256": "f074f47a5cc4b284bd8ca3cc2d68dfd5853742a0c6d7026f007e84dee8de126e"
+    },
+    {
+      "name": "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+      "statement": "∀ {α β : Type} (G : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G → SpanningTreesIsometricSubgraphsNetwork.IsConn G → G.edgeSet.Nonempty → SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ∧ SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice G ≤ 5 + 2 * SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G ∧ ∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), I.IsUnitWidth ∧ I.IsAtomicOrGuarded ∧ SpanningTreesIsometricSubgraphsNetwork.IsSubdivision (SpanningTreesIsometricSubgraphsNetwork.simplification I.atomicGraph) G ∧ SpanningTreesIsometricSubgraphsNetwork.projectionNormSup G / 4 ≤ I.price ∧ (1 + SpanningTreesIsometricSubgraphsNetwork.diamondHeight G) / 16 ≤ I.price",
+      "statement_sha256": "0ea5222eccd2d3a5814f001df4147b8311ef13539348a411de69a9de68eeffe3"
+    }
+  ]
+}

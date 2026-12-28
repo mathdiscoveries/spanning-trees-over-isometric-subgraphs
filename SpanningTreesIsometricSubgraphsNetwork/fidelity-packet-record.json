@@ -1,0 +1,383 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "104a8fae5ba2982ff348fac0f0014157b1af35b8e32ef7ca1ca39742931d7541",
+    "lake-manifest.json": "875431ed1af7b7281246802c8f3c84ac913fd2117ce29b29ea7cdde0ecd97e16",
+    "lakefile.toml": "978fd3a67ef7cf28ec9589b2b1ce717d90bac20113c835afadff8d4bfd5a4426",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "5d9ba41b37125184642b0e8d8764cfe158887fd7f802d53790ac98ae39ec77e5",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.conservedError",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.linearError",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.price",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.worstError",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.adhesion",
+        "details": [
+          "Finset.sup",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.classPrice",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossingPrice",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamondHeight",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.expectedDist",
+        "details": [
+          "ENNReal.toReal",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+        "details": [
+          "Real.log",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.matchingNumber",
+        "details": [
+          "Set.ncard",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.operatorNorm",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathDist",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+        "details": [
+          "Finset.sup",
+          "InfSet.sInf",
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNorm",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNormSup",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingCost",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.supOver",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretch",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretchSup",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV": "∃ (k : ℕ) (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.apexClass k G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion": "∃ (a : ℕ) (i : ℕ) (m : ℕ) (α : Type) (β : Type) (G : Graph α β) (X : Fin m → Set α) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : 1 ≤ a) (_ : SpanningTreesIsometricSubgraphsNetwork.IsPathDecomposition G X) (_ : SpanningTreesIsometricSubgraphsNetwork.adhesion X ≤ a), True",
+      "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth": "∃ (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.class_price_attained": "∃ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC) (_ : ∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) (_ : CC (Graph.noEdge Set.univ Empty)), True",
+      "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds": "∃ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC) (_ : ∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) (_ : CC (Graph.noEdge Set.univ Empty)), True",
+      "SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds": "∃ (k : ℕ) (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : G.edgeSet.Nonempty), True",
+      "SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed": "∃ (k : ℕ) (_ : 1 ≤ k), True",
+      "SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors": "∃ (k : ℕ) (α : Type) (β : Type) (G : Graph α β), True",
+      "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained": "∃ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (W : Type) (_ : Finite W) (J : SimpleGraph W) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC) (_ : ∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) (_ : CC (Graph.noEdge Set.univ Empty)) (_ : Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty), True",
+      "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds": "∃ (k : ℕ) (CC : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (W : Type) (_ : Finite W) (J : SimpleGraph W) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinorClosed CC) (_ : ∀ (α β : Type) (G : Graph α β), CC G → SpanningTreesIsometricSubgraphsNetwork.classV k G) (_ : CC (Graph.noEdge Set.univ Empty)) (_ : Nonempty W ∨ ∃ (α : Type) (β : Type) (G : Graph α β), CC G ∧ G.edgeSet.Nonempty), True",
+      "SpanningTreesIsometricSubgraphsNetwork.decorated_ladders": "∃ (h : ℕ), True",
+      "SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained": "∃ (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch": "∃ (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : G.edgeSet.Nonempty), True",
+      "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery": "True",
+      "SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities": "∃ (k : ℕ) (KK : SpanningTreesIsometricSubgraphsNetwork.GraphClass) (_ : ∃ (α : Type) (β : Type) (G : Graph α β), KK G) (_ : ∀ (α β : Type) (G : Graph α β), KK G → SpanningTreesIsometricSubgraphsNetwork.classV k G ∧ SpanningTreesIsometricSubgraphsNetwork.IsConn G ∧ G.edgeSet.Nonempty), True",
+      "SpanningTreesIsometricSubgraphsNetwork.isometric_extension": "∃ (α : Type) (β : Type) (G : Graph α β) (X : Graph α β) (ℓ : β → ℝ) (A : ℝ) (M : ℝ) (μX : PMF (Graph α β)) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn X) (_ : SpanningTreesIsometricSubgraphsNetwork.IsIsometric X G ℓ) (_ : 1 ≤ A) (_ : 1 ≤ M) (_ : SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw X μX) (_ : SpanningTreesIsometricSubgraphsNetwork.stretch X ℓ μX ≤ A) (_ : ∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts X.vertexSet) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M), True",
+      "SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained": "∃ (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds": "∃ (k : ℕ) (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β') (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn Z) (_ : Z.edgeSet.Nonempty) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite": "∃ (I : SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance), True",
+      "SpanningTreesIsometricSubgraphsNetwork.routing_duality": "∃ (α : Type) (β : Type) (G : Graph α β) (inst : Fintype ↑G.vertexSet) (inst : Fintype ↑G.edgeSet) (ℓ : β → ℝ) (tl : ↑G.edgeSet → α) (hd : ↑G.edgeSet → α) (_ : G.Loopless) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : G.edgeSet.Nonempty) (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e) (_ : SpanningTreesIsometricSubgraphsNetwork.IsOrientation G tl hd), True",
+      "SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension": "∃ (α : Type) (β : Type) (G : Graph α β) (ℓ : β → ℝ) (M : ℝ) (x : α) (y : α) (p : List (β × α)) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : ∀ e ∈ G.edgeSet, 0 < ℓ e) (_ : SpanningTreesIsometricSubgraphsNetwork.IsPath G x p y) (_ : SpanningTreesIsometricSubgraphsNetwork.walkLength ℓ p = SpanningTreesIsometricSubgraphsNetwork.pathDist G ℓ x y) (_ : 1 ≤ M) (_ : ∀ (F : Graph α β), SpanningTreesIsometricSubgraphsNetwork.IsComponent F (G.deleteVerts {v : α | v ∈ SpanningTreesIsometricSubgraphsNetwork.walkSupport x p}) → ∃ (ν : PMF (Graph α β)), SpanningTreesIsometricSubgraphsNetwork.IsTreeLaw F ν ∧ SpanningTreesIsometricSubgraphsNetwork.stretch F ℓ ν ≤ M), True",
+      "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures": "True",
+      "SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone": "∃ (α : Type) (β : Type) (α' : Type) (β' : Type) (G : Graph α β) (Z : Graph α' β') (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn Z) (_ : Z.edgeSet.Nonempty) (_ : SpanningTreesIsometricSubgraphsNetwork.IsMinor Z G), True",
+      "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds": "∃ (α : Type) (β : Type) (G : Graph α β) (_ : SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless G) (_ : SpanningTreesIsometricSubgraphsNetwork.IsConn G) (_ : G.edgeSet.Nonempty), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV": "f4c2fbfb1b5f817b256757b29355d9a083e3c49d349928e4bcbf03318d6539b9",
+      "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion": "bfe6038a0a6e4c31d3eb57d3654a2d5f74c26ca18c8c6674cb4af9f41aee006b",
+      "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth": "0e9e24a33f4950c5ad1a55deff42ba4999d9b87d01a2d0a46b8da1cc32a070d8",
+      "SpanningTreesIsometricSubgraphsNetwork.class_price_attained": "066dc806eb003a2f2d93b738c13685991a164d6bf70dd8d73161666a4c91dc0c",
+      "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds": "6a204d53a55ae0f4213eaa9cb9e5675e0af12158734d781d3be19d3541a78c28",
+      "SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds": "babd1ab3d1d3b9859a2da39b3af1f856771886c6cfa79686902ade99d960b122",
+      "SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed": "3b0f7e158c59296415a7a2577bb6b2be8b24ccc4ef748413d9ac8199966d79bd",
+      "SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors": "a4b77a9d563435c68c64c9e566cca65a3b7a2361189d4556718880bdc132706a",
+      "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained": "d60c41efc0d5e12175cb09316c332eb330707568afe33fbaacf7b3df68173533",
+      "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds": "634561f492af67840adb34b672b61ae4cbed373d5f7d7ea750732c0822d2710a",
+      "SpanningTreesIsometricSubgraphsNetwork.decorated_ladders": "82e78c0f14f1cc4e78a2be77d65d479fa154dd657d56efbfc84cbc41105a9d2d",
+      "SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained": "0c04072e3486adb784de2eb5bd66e88e8928fa4b0b206d22c2f574fcb32924c1",
+      "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch": "53ef4e2d9585fbe41f658ff2fde1242606224b9e422502e3b2c1b26518be29b6",
+      "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery": "5c4009a058dc0346e3a4567e6c2cfced5a006c32bcd7fe283e67f47f0e9eafc0",
+      "SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities": "a12c4d80ddc85bc9f7f71058bb41428b9e4c9b23d8cdf6669f93b9bc96adf707",
+      "SpanningTreesIsometricSubgraphsNetwork.isometric_extension": "515d6df00d406e7e58e974754499d0f3aaae7d1ad4b3390579120e3d06e0c3c0",
+      "SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained": "5fa731e2b91b30c73236fdf7e44bd61686d53da6aede249da49aa372bf669124",
+      "SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds": "51718a60c10886bc7940394164dd80b4360043682716363ce39e0abb8e56f9d8",
+      "SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite": "408d749c80333b3e60c46f4efb86beac4cf2d34c8a8231768bf4d89a532391fc",
+      "SpanningTreesIsometricSubgraphsNetwork.routing_duality": "a908472408fae19e06c2346097ea8cfeb75c9f64a75fa1c902d44d90e83415a0",
+      "SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension": "ab9730d44c90e657150205f83f3aaa4d1ef89000bec48faaa0d104a7df4c97db",
+      "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures": "15b4cca38c1216116567281a3b20b328c2f8a42dba7e5b88eeb2defe420bf66c",
+      "SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone": "f074f47a5cc4b284bd8ca3cc2d68dfd5853742a0c6d7026f007e84dee8de126e",
+      "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds": "0ea5222eccd2d3a5814f001df4147b8311ef13539348a411de69a9de68eeffe3"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SpanningTreesIsometricSubgraphsNetwork"
+}

@@ -1,0 +1,542 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "3d8c9b7b2f19de4a8c222dcd9a509f74d0923f4154167ecf1dfef78be17e0a6a",
+  "scope": {
+    "axiom_reports": 1118,
+    "specification_definitions": 103,
+    "compared_theorems": 24,
+    "supporting": 1094,
+    "note": "Verify.lean queries 1,118 distinct theorem names, including the 24 compared theorems and 1,094 supporting reports, of which 178 are Sanity theorems. The comparator checks 103 definition entries separately. The packet describes 74 definitions and the kernel surface has 80 names including constructors. The receipt lists 472 custom definition constants. Definitions and generated helpers need not have individual #print axioms reports."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "[With K = 4000, C = 10^5, c = 1/18, c_1 = 24003 and C_0 = 16002:]\n>\n> (I) Let G be a connected graph with positive edge lengths ell, let X be a nonempty connected isometric subgraph of G, let mu_X be a distribution on the spanning trees of X of stretch at most A >= 1, and suppose every component of G - V(X) admits a spanning-tree distribution of stretch at most M >= 1. Then G admits a distribution on its spanning trees of stretch at most (2K + 1) A M = 8001 A M <= C A M whose restriction to X has distribution exactly mu_X. In particular, for every shortest path P of G [and every M >= 1 such that every component of G - V(P) admits a spanning-tree distribution of stretch at most M] there exists a spanning-tree distribution on G of stretch at most (2K + 1) M = 8001 M all of whose trees contain P.\n>\n> (II) For every integer k >= 0:\n>\n> (a) U_k and V_k are closed under taking subgraphs; every minor of a graph in U_k lies in U_{2k}, and every minor of a graph in V_k lies in V_{2k}. For every k >= 1, neither U_k nor V_k is closed under contracting an edge, so neither is minor-closed; for k = 1, this failure is witnessed by a 7-vertex graph in U_1 and an 8-vertex graph in V_1, and by no graphs with fewer vertices.\n>\n> (b) Every connected graph G with at least one edge satisfies tau*(G) <= c_1^k <= C^k if G in U_k, and tau*(G) <= c_1^k C_0 (1 + d(G)) <= C^{k+1}(1 + d(G)) if G in V_k.\n>\n> (c) tau* does not increase on passing to a connected minor with at least one edge: tau*(Z) <= tau*(G) whenever Z is a connected minor with an edge of a connected graph G. Consequently, every connected minor Z with an edge of a graph G in U_k satisfies tau*(Z) <= C^k, and if G in V_k then tau*(Z) <= min{C^{k+1}(1 + d(G)), C^{2k+1}(1 + d(Z))}.\n>\n> (III) Here a, i and p are integers. If G has a path decomposition of adhesion at most a >= 1 all of whose induced bag graphs belong to U_i (resp. V_i) for some i >= 0, then G belongs to U_{i+a-1} (resp. V_{i+a-1}). Every graph of pathwidth at most p >= 1 belongs to U_{p-1} subseteq U_p (and graphs of pathwidth 0 belong to U_0); in particular, every connected graph G with an edge of pathwidth at most p >= 1 satisfies tau*(G) <= c_1^{p-1} <= C^p. Moreover, G_k subseteq V_k for every k >= 0, and the decorated binary ladders Z_h (h >= 0) belong to V_1, satisfy tau*(Z_h) <= (2K + 1)(K + 2) and d(Z_h) <= 4(2K + 1)(K + 2) for all h >= 0, and satisfy Z_h not in P_r whenever h >= 3r (so for every r >= 0, r successive rounds of deleting an arbitrary simple path from every block fail to make Z_h K_4-minor-free when h >= 3r). [Here a round is one step in the definition of P_r, in which the path is deleted from each block on its own.]\n>\n> (IV) For every connected graph G with at least one edge (parallel edges allowed), (1 + d(G)) / 4 <= lambda*(G) <= tau*(G),   lambda*(G) / 4 <= R_sub(G) <= 5 + 2 lambda*(G), and for every positive length function ell, lambda(G, ell) equals the least ratio of a linear oblivious routing on (G, ell). Consequently, for every k >= 0 and every nonempty collection KK subseteq V_k of connected graphs with at least one edge, the four conditions sup_{G in KK} d(G) < infty, sup_{G in KK} tau*(G) < infty, sup_{G in KK} lambda*(G) < infty (bounded worst-length optimal linear oblivious routing ratio), and sup_{G in KK} R_sub(G) < infty are equivalent.\n>\n> (V) For every integer k >= 0, every minor-closed class CC subseteq V_k containing the one-vertex graph K_1, and every finite simple graph J such that either |V(J)| >= 1 or CC contains a graph with at least one edge, c [1 + min{d(CC), log(1 + nu(J))}] <= R(CC, J) <= C^{k+1} [1 + min{d(CC), log(1 + nu(J))}], and, dropping the crossing-graph restriction (with no assumption on J), c [1 + d(CC)] <= R(CC) <= C^{k+1} [1 + d(CC)], with the convention that both sides are infinite together when d(CC) = infty. Furthermore, the lower bounds in (IV) and (V) are attained on unit-width (eps == 1) instances all of whose reports are atoms or protected intervals, and the witnesses in (V) have crossing graphs of maximum degree at most 1 (perfect matchings, a single vertex, or no vertex). [Here \"attained\" means that a single instance of the described kind has price L/N at least the stated lower bound, and when d(CC) = infty it means for R(CC) that instances of the described kind have arbitrarily large price.]",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "lean_statement_sha256": "5c4009a058dc0346e3a4567e6c2cfced5a006c32bcd7fe283e67f47f0e9eafc0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Main assembles exactly the twenty separately quantified conclusions C2–C21. The constants are expanded numerically. The path clause has its own component assumption, deletion is recursive within blocks, and attainment means reaching the specified thresholds. The three facts about definitions are separate."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "(I) Let G be a connected graph with positive edge lengths ell, let X be a nonempty connected isometric subgraph of G, let mu_X be a distribution on the spanning trees of X of stretch at most A >= 1, and suppose every component of G - V(X) admits a spanning-tree distribution of stretch at most M >= 1. Then G admits a distribution on its spanning trees of stretch at most (2K + 1) A M = 8001 A M <= C A M [(K = 4000, C = 10^5)] whose restriction to X has distribution exactly mu_X.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.isometric_extension",
+      "lean_statement_sha256": "515d6df00d406e7e58e974754499d0f3aaae7d1ad4b3390579120e3d06e0c3c0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "IsIsometric includes X ≤ G and equality of all distances on its vertices. IsConn supplies nonemptiness. For every prescribed law and the stated component bounds with A,M ≥ 1, the resulting PMF has stretch ≤ 8001AM ≤ 10⁵AM and pushforward by T ↦ X.restrict E(T) exactly μX.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.isometric_extension_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "[Let G be a connected graph with positive edge lengths, and let K = 4000.] In particular, for every shortest path P of G [and every M >= 1 such that every component of G - V(P) admits a spanning-tree distribution of stretch at most M] there exists a spanning-tree distribution on G of stretch at most (2K + 1) M = 8001 M all of whose trees contain P.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension",
+      "lean_statement_sha256": "ab9730d44c90e657150205f83f3aaa4d1ef89000bec48faaa0d104a7df4c97db",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The path has distinct vertices and length equal to the distance of its ends. Its full vertex list is deleted for the M hypothesis. Each tree of positive mass contains every step edge and the stretch bound is 8001M. An empty step list represents a single vertex.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.shortest_path_extension_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0:] U_k and V_k are closed under taking subgraphs; every minor of a graph in U_k lies in U_{2k}, and every minor of a graph in V_k lies in V_{2k}.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors",
+      "lean_statement_sha256": "a4b77a9d563435c68c64c9e566cca65a3b7a2361189d4556718880bdc132706a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Both level-k subgraph implications and both level-2k minor implications hold for arbitrary k including zero. Minors allow new label types, disjoint connected branch sets and distinct representatives for parallel edges."
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "For every k >= 1, neither U_k nor V_k is closed under contracting an edge, so neither is minor-closed",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed",
+      "lean_statement_sha256": "3b0f7e158c59296415a7a2577bb6b2be8b24ccc4ef748413d9ac8199966d79bd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For each k ≥ 1 both classes have an actual link whose endpoint identification leaves the class. contractEdge removes loops and keeps the remaining edge identities. The theorem also explicitly negates both minor closures.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.classes_not_contraction_closed_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "[Neither U_k nor V_k is closed under contracting an edge:] for k = 1, this failure is witnessed by a 7-vertex graph in U_1 and an 8-vertex graph in V_1, and by no graphs with fewer vertices.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+      "lean_statement_sha256": "15b4cca38c1216116567281a3b20b328c2f8a42dba7e5b88eeb2defe420bf66c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Each IsLeast gives existence and rules out every smaller host order. The thresholds are 7 for U₁ and 8 for V₁ both for one link contraction and for an arbitrary minor, as the conditions specify."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0, with c_1 = 24003, C_0 = 16002 and C = 10^5:] Every connected graph G with at least one edge satisfies tau*(G) <= c_1^k <= C^k if G in U_k, and tau*(G) <= c_1^k C_0 (1 + d(G)) <= C^{k+1}(1 + d(G)) if G in V_k.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds",
+      "lean_statement_sha256": "babd1ab3d1d3b9859a2da39b3af1f856771886c6cfa79686902ade99d960b122",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "On connected graphs with an edge the two class premises imply the respective bounds on the supremum over positive lengths. Both comparisons with powers of 10⁵ occur, with 24003^k and the V factor 16002(1+d(G)).",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.class_stretch_bounds_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": true,
+      "informal_statement": "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. If a connected graph Z with at least one edge is a minor of a connected graph G, then τ*(Z) ≤ τ*(G).",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone",
+      "lean_statement_sha256": "f074f47a5cc4b284bd8ca3cc2d68dfd5853742a0c6d7026f007e84dee8de126e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For connected G and Z, finiteness and looplessness of G together with IsMinor give a finite loopless target. The edge requirement is on Z. The inequality compares the two worst-length suprema in the stated direction.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.stretch_minor_monotone_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0, with C = 10^5,] every connected minor Z with an edge of a graph G in U_k satisfies tau*(Z) <= C^k, and if G in V_k then tau*(Z) <= min{C^{k+1}(1 + d(G)), C^{2k+1}(1 + d(Z))}.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds",
+      "lean_statement_sha256": "51718a60c10886bc7940394164dd80b4360043682716363ce39e0abb8e56f9d8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Only the minor Z must be connected with an edge. The U bound has exponent k. The V minimum uses k+1 with the host height and 2k+1 with the minor height, covering disconnected hosts too.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.minor_stretch_bounds_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": true,
+      "informal_statement": "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. The adhesion of a path decomposition is the largest size of the intersection of two consecutive bags, or 0 if there is at most one bag. Let i ≥ 0 and a ≥ 1 be integers, and let G have a path decomposition of adhesion at most a. If all graphs induced by the bags are in 𝒰_i, then G is in 𝒰_(i+a-1). If all of them are in 𝒱_i, then G is in 𝒱_(i+a-1).",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+      "lean_statement_sha256": "bfe6038a0a6e4c31d3eb57d3654a2d5f74c26ca18c8c6674cb4af9f41aee006b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A sequence indexed by Fin m covers vertices and edges and has interval occurrences. With adhesion ≤ a and a ≥ 1, the two implications test induced bags at i and conclude membership at i+a−1. Empty bags and zero bags are allowed.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.bounded_adhesion_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": true,
+      "informal_statement": "[For every integer p:] Every graph of pathwidth at most p >= 1 belongs to U_{p-1} subseteq U_p (and graphs of pathwidth 0 belong to U_0); in particular, every connected graph G with an edge of pathwidth at most p >= 1 satisfies tau*(G) <= c_1^{p-1} <= C^p[, where c_1 = 24003 and C = 10^5]",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+      "lean_statement_sha256": "0e9e24a33f4950c5ad1a55deff42ba4999d9b87d01a2d0a46b8da1cc32a070d8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The zero-width implication and the unrestricted inclusion U_(p−1) ⊆ U_p are separate. The width hypothesis for p ≥ 1 gives both memberships, with connectivity and an edge needed for the 24003^(p−1) and (10⁵)^p stretch comparisons. Empty graphs receive width zero.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.bounded_pathwidth_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": true,
+      "informal_statement": "G_k subseteq V_k for every k >= 0",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV",
+      "lean_statement_sha256": "f4c2fbfb1b5f817b256757b29355d9a083e3c49d349928e4bcbf03318d6539b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The implication from apexClass k to classV k is universal. Their bases agree at zero. At successor levels apexClass requires a suitable vertex in each block.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.apex_subset_classV_nonvacuous"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": true,
+      "informal_statement": "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. 𝒫_0 is the class of graphs without K_4 minor, and a graph is in 𝒫_r, r ≥ 1, if each of its blocks is in 𝒫_(r-1) or has a simple path whose vertices can be deleted to leave a graph in 𝒫_(r-1). The decorated binary ladder Z_h has for each node u of the complete rooted binary tree of height h four pairwise adjacent vertices, two of which are the rail vertices of u, and the first (second) rail vertices of adjacent nodes are adjacent; there are no other edges. For every h ≥ 0, Z_h is in 𝒱_1, τ*(Z_h) ≤ 8001 · 4002, d(Z_h) ≤ 4 · 8001 · 4002, and Z_h is not in 𝒫_r for any r ≥ 0 with 3r ≤ h.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.decorated_ladders",
+      "lean_statement_sha256": "82e78c0f14f1cc4e78a2be77d65d479fa154dd657d56efbfc84cbc41105a9d2d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The induced binary addresses have four mutually adjacent vertices at each node and rails at indices 0 and 1. For every h the V₁, stretch and height bounds use 8001·4002 and four times that value. Exclusion is from pathDeletionClass r for every 3r ≤ h."
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "is_main": true,
+      "informal_statement": "For every connected graph G with at least one edge (parallel edges allowed), (1 + d(G)) / 4 <= lambda*(G) <= tau*(G)",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+      "lean_statement_sha256": "53ef4e2d9585fbe41f658ff2fde1242606224b9e422502e3b2c1b26518be29b6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For finite connected loopless multigraphs with an edge, the two inequalities compare (1+d)/4, the supremum of optimal projection norms and the supremum of least stretches. Height is taken after simplification. The norms and stretches retain parallel edges.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_projection_stretch_nonvacuous"
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "[For every connected graph G with at least one edge and] for every positive length function ell, lambda(G, ell) equals the least ratio of a linear oblivious routing on (G, ell)",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.routing_duality",
+      "lean_statement_sha256": "a908472408fae19e06c2346097ea8cfeb75c9f64a75fa1c902d44d90e83415a0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For each orientation and positive length assignment two IsLeast statements share projectionNorm G ℓ. They give optimizers on both sides. The incidence equation holds for all zero-sum demands. On nonzero demands the feasible flow cost infimum is a positive minimum by finite-dimensional compactness.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.routing_duality_nonvacuous"
+    },
+    {
+      "id": "C16",
+      "claim_id": "C16",
+      "is_main": true,
+      "informal_statement": "For every connected graph G with at least one edge (parallel edges allowed), [...] lambda*(G) / 4 <= R_sub(G) <= 5 + 2 lambda*(G)\n>\n> [The lower bound in] (IV) [is] attained on unit-width (eps == 1) instances all of whose reports are atoms or protected intervals [for which H^s is a subdivision of G: one such instance has price at least lambda*(G)/4 and at least (1 + d(G))/16]",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+      "lean_statement_sha256": "0ea5222eccd2d3a5814f001df4147b8311ef13539348a411de69a9de68eeffe3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The upper bound covers every eligible unit-width instance. Both inequalities on the supremum and a single unit-width atomic-or-protected witness appear. Its simplified quotient is a subdivision of G and its price meets both λ*/4 and (1+d)/16.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.subdivision_price_bounds_nonvacuous"
+    },
+    {
+      "id": "C17",
+      "claim_id": "C17",
+      "is_main": true,
+      "informal_statement": "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. λ(G, ℓ) is the least operator norm, for the norm max |x_e|/ℓ_e (0 if there is no edge), of a linear projection onto the gradient space of the graph G with edge lengths ℓ, and λ*(G) is its supremum over all positive lengths. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. R_sub(G) is the supremum of the price over the instances with all half-widths 1 for which H^s is a subdivision of G, and 0 if there are none. Let k ≥ 0 and let 𝒦 be a nonempty collection of connected graphs in 𝒱_k, each with at least one edge. Then the suprema over 𝒦 of d, of τ*, of λ* and of R_sub are all finite or all infinite.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities",
+      "lean_statement_sha256": "a12c4d80ddc85bc9f7f71058bb41428b9e4c9b23d8cdf6669f93b9bc96adf707",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "List.TFAE compares exactly the four extended suprema with top over the same nonempty collection. Every member is connected, has an edge and belongs to V_k for one fixed k. The routing interpretation follows from routing_duality.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.four_bounded_quantities_nonvacuous"
+    },
+    {
+      "id": "C18",
+      "claim_id": "C18",
+      "is_main": true,
+      "informal_statement": "For every integer k >= 0, every minor-closed class CC subseteq V_k containing the one-vertex graph K_1, and every finite simple graph J such that either |V(J)| >= 1 or CC contains a graph with at least one edge, c [1 + min{d(CC), log(1 + nu(J))}] <= R(CC, J) <= C^{k+1} [1 + min{d(CC), log(1 + nu(J))}][, where c = 1/18 and C = 10^5]",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "lean_statement_sha256": "634561f492af67840adb34b672b61ae4cbed373d5f7d7ea750732c0822d2710a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The class is minor-closed, contains the edgeless graph on Unit and lies in V_k. The finite simple J can be empty if the class has an edge-bearing member. The natural logarithm of one plus the matching size enters the minimum with class height and both constants agree.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.crossing_price_bounds_nonvacuous"
+    },
+    {
+      "id": "C19",
+      "claim_id": "C19",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0 and every minor-closed class CC subseteq V_k containing the one-vertex graph K_1, with c = 1/18 and C = 10^5,] c [1 + d(CC)] <= R(CC) <= C^{k+1} [1 + d(CC)], with the convention that both sides are infinite together when d(CC) = infty.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+      "lean_statement_sha256": "6a204d53a55ae0f4213eaa9cb9e5675e0af12158734d781d3be19d3541a78c28",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "There is no crossing parameter. For the same class hypotheses the two bounds have factors 1/18 and (10⁵)^(k+1). Equality of the price to top is explicitly equivalent to equality of the class height to top.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.class_price_bounds_nonvacuous"
+    },
+    {
+      "id": "C20",
+      "claim_id": "C20",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0, every minor-closed class CC subseteq V_k containing the one-vertex graph K_1, and every finite simple graph J such that either |V(J)| >= 1 or CC contains a graph with at least one edge, the lower bound for R(CC, J) in] (V) [is] attained on unit-width (eps == 1) instances all of whose reports are atoms or protected intervals, and the witnesses in (V) have crossing graphs of maximum degree at most 1 (perfect matchings, a single vertex, or no vertex)[: one such instance, with H^s in CC and with crossing graph isomorphic to a subgraph of J, has price at least (1 + min{d(CC), log(1 + nu(J))})/18]",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "lean_statement_sha256": "d60c41efc0d5e12175cb09316c332eb330707568afe33fbaacf7b3df68173533",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A single eligible instance meets the minimum-based threshold. Its widths are one, each report is atomic or protected, the simplified quotient lies in the class, and the crossing graph embeds as a possibly noninduced subgraph of J. It is a perfect matching or has at most one vertex.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.crossing_price_attained_nonvacuous"
+    },
+    {
+      "id": "C21",
+      "claim_id": "C21",
+      "is_main": true,
+      "informal_statement": "[For every integer k >= 0 and every minor-closed class CC subseteq V_k containing the one-vertex graph K_1, the lower bound for R(CC) in] (V) [is] attained on unit-width (eps == 1) instances all of whose reports are atoms or protected intervals, and the witnesses in (V) have crossing graphs of maximum degree at most 1 (perfect matchings, a single vertex, or no vertex)[: if d(CC) < infty, one such instance with H^s in CC has price at least (1 + d(CC))/18]\n>\n> When d(CC) = infinity, the bound for R(CC) is infinite and the meaning is that instances of the described kind [with H^s in CC] have arbitrarily large price.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+      "lean_statement_sha256": "066dc806eb003a2f2d93b738c13685991a164d6bf70dd8d73161666a4c91dc0c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For finite class height one eligible witness meets (1+d)/18. At infinite height every real threshold admits such a witness, which may depend on the threshold. Both clauses retain the width, report, crossing shape and class requirements.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.class_price_attained_nonvacuous"
+    },
+    {
+      "id": "C22",
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "(F1) The least stretch tau(G, ell) of a connected graph G with positive edge lengths ell is attained by a distribution on its spanning trees, and tau*(G) is a real number.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained",
+      "lean_statement_sha256": "5fa731e2b91b30c73236fdf7e44bd61686d53da6aede249da49aa372bf669124",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "At each positive length assignment IsLeast includes a tree law attaining the infimum. The supremum over lengths is the image of a real. The connected single-vertex case uses stretch one and no maximizing length assignment is required.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.least_stretch_attained_nonvacuous"
+    },
+    {
+      "id": "C23",
+      "claim_id": "C23",
+      "is_main": false,
+      "informal_statement": "(F2) The diamond height d(G) of a finite graph G is a natural number, and for every integer h >= 1 the diamond D_h is a minor of G^s if and only if h <= d(G).",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained",
+      "lean_statement_sha256": "0c04072e3486adb784de2eb5bd66e88e8928fa4b0b206d22c2f574fcb32924c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "A natural d represents the extended supremum and for every h ≥ 1 the theorem gives both directions of the minor test in the simplification. The unconditional zero in the definition covers graphs with no positive qualifying height.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_height_attained_nonvacuous"
+    },
+    {
+      "id": "C24",
+      "claim_id": "C24",
+      "is_main": false,
+      "informal_statement": "(F3) Every recovery instance satisfies 0 < N <= L < infty, so its price L / N is a real number and at least 1.",
+      "lean_theorem": "SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite",
+      "lean_statement_sha256": "408d749c80333b3e60c46f4efb86beac4cf2d34c8a8231768bf4d89a532391fc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every RecoveryInstance the five comparisons give 0 < N ≤ L < ∞ and 1 ≤ L/N < ∞. The structure enforces the report, forest, full-span and width conditions. No extra hypothesis of unit widths or availability of all atoms is imposed.",
+      "nonvacuous_witness": "SpanningTreesIsometricSubgraphsNetwork.Sanity.recovery_errors_finite_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree",
+      "kind": "junk_value_api",
+      "justification": "T ≤ G makes both counted sets finite on the stated finite hosts. Connectivity and spanning together with |E(T)|+1=|V(T)| characterize trees even with parallel edges."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.conservedError",
+      "kind": "junk_value_api",
+      "justification": "The extended infimum permits arbitrary conserved estimators. exists_conserved and exists_props supply finite error bounds, and recovery_errors_finite makes the infimum strictly positive."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.linearError",
+      "kind": "junk_value_api",
+      "justification": "The infimum ranges over conserved linear maps exact on all noiseless data. exists_linear_real and recovery_errors_finite give a finite value at least as large as the positive conserved error."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.price",
+      "kind": "division_operator",
+      "justification": "recovery_errors_finite ensures that the divisor N is strictly positive and both N and L are finite. Extended division therefore computes the ordinary real ratio."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.worstError",
+      "kind": "junk_value_api",
+      "justification": "Zero noise is feasible and n ≥ 2 supplies coordinates. The extended supremum permits infinite error for an individual estimator. Empty noise branches contribute bottom."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.RecoveryInstance.worstError",
+      "kind": "nat_truncating_sub",
+      "justification": "The operands in the absolute difference at line 417 are real coordinates of z and q. Fin n indexes the coordinates. The kernel records no natural subtraction here."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.adhesion",
+      "kind": "junk_value_api",
+      "justification": "Under IsPathDecomposition of a finite graph the intersections are finite. The last index contributes zero and Finset.sup on no indices gives zero, so adhesion is zero for m ≤ 1."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion",
+      "kind": "nat_truncating_sub",
+      "justification": "The assumption 1 ≤ a ensures i+a ≥ 1, so i+a−1 agrees with integer subtraction in both conclusions."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth",
+      "kind": "nat_truncating_sub",
+      "justification": "Each occurrence of p−1 lies under 1 ≤ p. The pathwidth-zero clause has no such subtraction."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.classPrice",
+      "kind": "junk_value_api",
+      "justification": "The maximum with zero sends the empty extended supremum to zero. All admitted prices are positive by recovery_errors_finite and unbounded families can have value top."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_attained",
+      "kind": "division_operator",
+      "justification": "The factor 1/18 has a finite positive denominator. The numerical threshold uses finite class height and the infinite case quantifies over real thresholds instead."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.class_price_bounds",
+      "kind": "division_operator",
+      "justification": "The multiplier 1/18 is finite and strictly positive in EReal. Multiplication preserves top for infinite class height as required by the equivalence."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossingPrice",
+      "kind": "junk_value_api",
+      "justification": "The empty admissible family gives zero by max 0. Positive admitted prices have their ordinary extended supremum. Containment does not require induced edges."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "kind": "division_operator",
+      "justification": "The witness threshold uses 1/18 in EReal. The divisor is finite and positive and the minimum with the real logarithm is finite since the class contains K₁."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained",
+      "kind": "junk_value_api",
+      "justification": "The natural matching number of the finite J gives a log argument at least one, including the case of no matching edges. Its real logarithm is finite."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "kind": "division_operator",
+      "justification": "The sole fraction 1/18 is a positive finite extended real. The class contains K₁ so the minimum with a finite real logarithm cannot be bottom."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds",
+      "kind": "junk_value_api",
+      "justification": "Real.log is evaluated at one plus a nonnegative finite matching count. The value is zero when the count is zero, including for the empty graph."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamondHeight",
+      "kind": "junk_value_api",
+      "justification": "The index h=0 is admitted unconditionally. diamond_card bounds eligible heights on finite loopless graphs and diamond_height_attained gives the exact natural value and initial segment."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch",
+      "kind": "division_operator",
+      "justification": "The divisor 4 is positive and finite. diamond_height_attained gives finite height for the stated host, so the quotient has the usual real value."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.expectedDist",
+      "kind": "junk_value_api",
+      "justification": "A PMF has masses at most one and finite_spanningTrees makes the support finite on the intended tree laws. Thus toReal loses no mass and the sum has finite support."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "kind": "division_operator",
+      "justification": "All explicit divisors in the conjunction are positive numerals 4, 16 or 18 in EReal. The separate quotient in price has positive finite denominator by recovery_errors_finite."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "kind": "junk_value_api",
+      "justification": "The order tests count finite hosts by class membership. In the crossing clauses 1+ν(J) ≥ 1 for finite J, so the real logarithm is on its positive domain."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery",
+      "kind": "nat_truncating_sub",
+      "justification": "The adhesion clause assumes a ≥ 1 and each positive-width clause assumes p ≥ 1 before using i+a−1 or p−1. No negative index is truncated."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.matchingNumber",
+      "kind": "junk_value_api",
+      "justification": "For finite W the matching edge sets are finite subsets of Sym2 W. The empty matching is available and matchingNumber_spec attains the bounded natural supremum."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+      "kind": "division_operator",
+      "justification": "Only actual edge coordinates are divided by their lengths. The norm applications require positivity on these edges, with no requirement on unused labels."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.maxNorm",
+      "kind": "junk_value_api",
+      "justification": "The edge subtype is finite in the applications. The real supremum is the maximum when inhabited and the specified zero for the empty edge space."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.operatorNorm",
+      "kind": "junk_value_api",
+      "justification": "For finite edge space and positive lengths every linear map admits a finite bound. Nonnegativity bounds the infimum below and operatorNorm_bound supplies the bound at the infimum. Zero works on the zero space."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathDist",
+      "kind": "junk_value_api",
+      "justification": "For reachable pairs with positive inherited lengths the walk family is nonempty and bounded below by zero. exists_shortest realizes the distance on finite graphs. Distances in zero-mass summands do not contribute."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+      "kind": "junk_value_api",
+      "justification": "exists_bags supplies a decomposition. Bags of a finite graph are finite, and their finite maximum is zero for no bags. The natural infimum is over a nonempty set of widths."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.pathwidth",
+      "kind": "nat_truncating_sub",
+      "justification": "Vertex coverage forces a positive maximum bag size for nonempty graphs. At the empty graph truncated subtraction implements the stated extension to width zero."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNorm",
+      "kind": "junk_value_api",
+      "justification": "Orientations exist and a finite-dimensional gradient subspace admits a linear projection. Norms are nonnegative. routing_duality attains the infimum at every orientation under its graph and length assumptions."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.projectionNormSup",
+      "kind": "junk_value_api",
+      "justification": "Constant unit lengths are eligible. The extended supremum permits arbitrary positive lengths, and exists_projectionNormSup yields a finite real value on connected finite loopless hosts with an edge."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingCost",
+      "kind": "junk_value_api",
+      "justification": "A routing supplies a feasible flow for each zero-sum demand. Positive edge lengths make cost nonnegative and its finite-dimensional sublevels compact, so the infimum on the closed feasible set is attained."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+      "kind": "division_operator",
+      "justification": "For nonzero b choose a vertex with nonzero demand. Every feasible flow costs at least the minimum positive edge length times the absolute demand there by the incidence equation. Hence the infimum is positive on the ratio domain."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.routingRatio",
+      "kind": "junk_value_api",
+      "justification": "On the stated finite connected graph dual projections bound every ratio by Dual.ratio_le. With no nonzero demand the empty real supremum is zero as in routing_one_vertex."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures",
+      "kind": "junk_value_api",
+      "justification": "Each of the four sets counts vertices of a host in U₁ or V₁. Both predicates impose finiteness, excluding the infinite-set default of ncard."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+      "kind": "division_operator",
+      "justification": "A link identifies an actual edge, whose length is positive on the stated domain. The edgeless branch returns one without division."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.stretch",
+      "kind": "junk_value_api",
+      "justification": "With edges the link ratios form a finite nonempty set on a finite graph. The two orientations of a link cause no change to the maximum. With no edges the explicit value is one."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivisionPrice",
+      "kind": "junk_value_api",
+      "justification": "The extended supremum ranges over unit-width subdivision instances and is clamped below by zero. It therefore gives zero on an empty family and preserves nonempty suprema by positivity of prices."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds",
+      "kind": "division_operator",
+      "justification": "The divisions by 4 and 16 use finite positive constants. exists_projectionNormSup and diamond_height_attained ensure that their numerators are finite under the hypotheses."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.supOver",
+      "kind": "junk_value_api",
+      "justification": "The complete extended order allows unbounded collections. The collections in four_bounded_quantities are inhabited and K₁ witnesses nonemptiness for the price theorems, excluding empty bottom in those applications."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretch",
+      "kind": "junk_value_api",
+      "justification": "On a connected finite loopless graph with positive lengths the set of tree-law stretches has an attained least element by least_stretch_attained. The empty real infimum is never needed there."
+    },
+    {
+      "declaration": "SpanningTreesIsometricSubgraphsNetwork.treeStretchSup",
+      "kind": "junk_value_api",
+      "justification": "Unit lengths make the indexed family nonempty. least_stretch_attained supplies a real representative of the supremum on finite connected loopless graphs, without asserting that any length function maximizes it."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 55
+}

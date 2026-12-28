@@ -1,0 +1,263 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "5e6ab297637d3eadbf162bf8e89731cece7e68e4348c25333cc478afb47ef290",
+      "source_lines": 10,
+      "reader_sha256": "e9a78d9cdd72f3b56b83ba464fdf9122883718b7a30ed166af61a9862c0f34ea",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "92ee551a918cc5bcb7634dadfc7a9cf1056dcc8c368bdea67c3f00594f4b274a",
+      "source_lines": 197,
+      "reader_sha256": "be100b59cad6879ddcc76819393f4a790b45662fea2d34df5850d6a53d2d1b26",
+      "reader_lines": 199,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "SpanningTreesIsometricSubgraphsNetwork/SeriesParallel.lean",
+      "source_sha256": "4662910ff0ad71baf16905790873f1ab33b1470c931ff502f8b63afca1f0fcea",
+      "source_lines": 738,
+      "reader_sha256": "4662910ff0ad71baf16905790873f1ab33b1470c931ff502f8b63afca1f0fcea",
+      "reader_lines": 738,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2263a0769d8db42afa1a3167920ddd1ae776a24dc174ef7f2f1e5a878b529358",
+      "dossier_code_sha256": "d0d0750af5398e41d19aa9b03943be02d2e3b7fd6850fb4c60e6007e87f3b0da",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "mod_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          395,
+          false,
+          "decl_doc"
+        ],
+        [
+          639,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SpanningTreesIsometricSubgraphsNetwork/Substitution.lean",
+      "source_sha256": "7c4f580008a6d1d67a2c8982f02bdd315fdfd76cd6061a6abc388b912ee6d31c",
+      "source_lines": 556,
+      "reader_sha256": "7c4f580008a6d1d67a2c8982f02bdd315fdfd76cd6061a6abc388b912ee6d31c",
+      "reader_lines": 556,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5d0026f917e95fc3641b77e67d1f144d8223f341d2a831776648b92b2dfb1101",
+      "dossier_code_sha256": "a663df2335e4b0d80a62574a0ad069ceb3d692c9add364ccb7ae28f2b392f0a6",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ],
+        [
+          453,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SpanningTreesIsometricSubgraphsNetwork/fidelity-packet-record.json",
+      "source_sha256": "46f798b4d951279edf16b0bb4e5892a66ae5e950fff845c0db725f57d8844c9d",
+      "source_lines": 388,
+      "reader_sha256": "2032fe9a53632d1c8e7e3a50dcae15a8d301d3bfc5aa40cd20a56d8fcf982c39",
+      "reader_lines": 383,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "SpanningTreesIsometricSubgraphsNetwork/fidelity.json",
+      "source_sha256": "b98e2e160b8d1b9f9c6dd7e0387d103bc4d14993c5a33c9e3723e39f3154f810",
+      "source_lines": 559,
+      "reader_sha256": "2411b6bd4a44a3ea6fb355a7e70735549c516978bdfa8b7c4ac9f469e2a968d0",
+      "reader_lines": 542,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "SpanningTreesIsometricSubgraphsNetwork/receipt.json",
+      "source_sha256": "8ef11878ce9b0fe976061e3745bda402c4e0b72da314bd6913fabd0c800f9ea3",
+      "source_lines": 11535,
+      "reader_sha256": "b145baea5059b46b11b0e249b2a2a4e395503bace27f51b5b8bc88555bda6248",
+      "reader_lines": 10497,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "336551b032eaa7b45c9341fb229b24d6092457ab84b93abab9b6910ae6c09292",
+      "source_lines": 504,
+      "reader_sha256": "e32315b3fed0ff9dd8c8c37597144d31231cfdd9ca4d155634e4410b08feb8df",
+      "reader_lines": 504,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

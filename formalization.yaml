@@ -1,0 +1,504 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions"
+  description: "Graphs are finite and loopless, with parallel edges allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A>=1 if the expected tree distance between the ends of each edge is at most A times its length. Let G be such a graph, let X be a connected isometric subgraph with such a distribution of stretch at most A, and let every component of G-V(X) have one of stretch at most M>=1. Lean proves that G has a distribution of stretch at most 8001AM whose restriction to X is the given one. If G has an edge and pathwidth at most p>=1, it has one of stretch at most 24003^(p-1). Further theorems bound stretch in two hierarchies of graph classes defined by network substitution, relate it to diamond minors and gradient projections, and bound the price of linearity in a conserved recovery problem for interval sums. All 24 compared statements are proved without a cited hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/spanning-trees-over-isometric-subgraphs"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.DS", "math.FA"]
+  msc2020: ["05C05", "05C83", "05C12", "46B20"]
+
+sources:
+  - title: "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25725217"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25725217"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper presents the results. The 24 compared theorems formalize its main theorem, the parts of that theorem and three facts about its definitions. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/spanning-trees-over-isometric-subgraphs."
+  - title: "Topology of series-parallel networks"
+    authors:
+      - "Richard J. Duffin"
+    id: "https://doi.org/10.1016/0022-247X(65)90125-3"
+    type: paper
+    location: "Journal of Mathematical Analysis and Applications 10(2) (1965), 303-318"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The paper characterizes series-parallel networks by an excluded configuration. The written proof uses it in this form: a nonseparable graph without K_4 minor is the network of a series-parallel expression between the two ends of any of its edges. The Lean theorem exists_expr proves this form for finite loopless graphs by an argument of its own and does not assume Duffin's theorem."
+  - title: "Zur allgemeinen Kurventheorie"
+    authors:
+      - "Karl Menger"
+    id: "https://doi.org/10.4064/fm-10-1-96-115"
+    type: paper
+    location: "Satz a, p. 99; Fundamenta Mathematicae 10 (1927), 96-115"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The written proof uses Menger's theorem on disjoint paths. Lean neither states nor assumes the general theorem. It proves the case of two paths that it needs, in the theorem two_fans, by an argument of its own."
+  - title: "Vertex Sparsifiers: New Results from Old Techniques"
+    authors:
+      - "Matthias Englert"
+      - "Anupam Gupta"
+      - "Robert Krauthgamer"
+      - "Harald Räcke"
+      - "Inbal Talgam-Cohen"
+      - "Kunal Talwar"
+    id: "https://doi.org/10.1137/130908440"
+    type: paper
+    location: "Theorem 4.1 of arXiv:1006.4586v3; SIAM Journal on Computing 43(4) (2014), 1239-1262"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 4.1 gives random connected 0-extensions with stretch O(β log β) for β-decomposable graphs. For a tree with marked leaves as terminals this yields the random cut in the proof of isometric_extension, with an unspecified constant. It prescribes no distribution on a subgraph. Lean proves the cut that it needs by an argument of its own."
+  - title: "Temporal constraint networks"
+    authors:
+      - "Rina Dechter"
+      - "Itay Meiri"
+      - "Judea Pearl"
+    id: "https://doi.org/10.1016/0004-3702(91)90006-6"
+    type: paper
+    location: "Artificial Intelligence 49(1-3) (1991), 61-95"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper decides the consistency of difference constraints by the absence of negative cycles. It has no protected sums and no comparison of linear with nonlinear estimators."
+  - title: "Exact Integrality Gap of Conserved Minimax Rounding Disaggregation on Interval-Flow Accounting Graphs"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25362529"
+    type: paper
+    location: "Zenodo (2026)"
+    relationship: background
+    author_endorsement: participated
+    note: "The paper treats reports on interval sums in which (0, n) is the only protected report, and half-widths may be 0. It compares the least errors of integral and fractional linear estimators. For the cycle with unit atomic reports its Theorem 8 also shows that no nonlinear conserved estimator is better than the linear optimum. The theorems here allow a protected forest and compare linear with nonlinear conserved estimators on all instances. No statement of that paper is used."
+  - title: "On the optimality of linear methods for operator approximation in convex classes of functions"
+    authors:
+      - "N. S. Bakhvalov"
+    id: "https://doi.org/10.1016/0041-5553(71)90017-6"
+    type: paper
+    location: "USSR Computational Mathematics and Mathematical Physics 11(4) (1971), 244-249"
+    relationship: background
+    author_endorsement: n/a
+    note: "A lemma, whose proof the paper takes from Smolyak's dissertation, shows that for fixed information a linear method attains the least worst-case error of one linear functional. Theorem 1 applies it to each output separately. The outputs are not tied by joint conservation equations. Read in the Russian original."
+  - title: "Pathwidth, trees, and random embeddings"
+    authors:
+      - "James R. Lee"
+      - "Anastasios Sidiropoulos"
+    id: "https://arxiv.org/abs/0910.1409"
+    type: paper
+    location: "Theorem 3.6; arXiv:0910.1409"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 3.6 bounds the distortion of random tree embeddings of graphs of pathwidth k by (4k)^(k^3). The trees need not be spanning subgraphs."
+  - title: "Low-stretch spanning trees of graphs with bounded width"
+    authors:
+      - "Glencora Borradaile"
+      - "Erin Wolf Chambers"
+      - "David Eppstein"
+      - "William Maxwell"
+      - "Amir Nayyeri"
+    id: "https://arxiv.org/abs/2004.08375"
+    type: paper
+    location: "Theorems 4.2 and 5.1; arXiv:2004.08375"
+    relationship: background
+    author_endorsement: n/a
+    note: "Published in SWAT 2020, doi:10.4230/LIPIcs.SWAT.2020.15. Theorem 4.2 gives a random spanning tree with constant expected stretch on every edge for bounded bandwidth. Theorem 5.1 gives one spanning tree of constant average stretch for bounded cutwidth. The paper states the case of bounded pathwidth as a conjecture. The compared theorem bounded_pathwidth gives a bound of that kind. The conjecture is about simple unweighted graphs, which the theorem includes."
+  - title: "Survivable Network Design Revisited: Group-Connectivity"
+    authors:
+      - "Qingyun Chen"
+      - "Bundit Laekhanukit"
+      - "Chao Liao"
+      - "Yuhao Zhang"
+    id: "https://arxiv.org/abs/2204.13648"
+    type: paper
+    location: "Theorem 3; arXiv:2204.13648"
+    relationship: background
+    author_endorsement: n/a
+    note: "Published in FOCS 2022, doi:10.1109/FOCS54457.2022.00033. Theorem 3 has an approximation ratio for network design on graphs of bounded pathwidth, bandwidth or cutwidth, and refers to Borradaile et al. for these classes. It gives no proof of a stretch bound for bounded pathwidth, which Borradaile et al. state as a conjecture."
+  - title: "Lipschitz free spaces on finite metric spaces"
+    authors:
+      - "Stephen J. Dilworth"
+      - "Denka Kutzarova"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/1807.03814"
+    type: paper
+    location: "Lemma 6.4 and Theorem 6.5; arXiv:1807.03814"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Lemma 6.4 and Theorem 6.5 bound every projection onto the cycle space of the unit diamond D_n below by (2n+1)/3. For a finite connected loopless graph G with an edge, this together with complementary projections, monotonicity under minors and λ*(G) ≥ 1 yields the first inequality of diamond_projection_stretch, (1 + d(G))/4 ≤ λ*(G). Lean proves that inequality by an argument of its own, from the weaker bound (h - 1)/2 for D_h, and does not prove the bound (2n+1)/3."
+  - title: "Transportation cost spaces and their embeddings into L_1, a Survey"
+    authors:
+      - "Thomas Schlumprecht"
+    id: "https://arxiv.org/abs/2309.09313"
+    type: paper
+    location: "Theorem 4.9; arXiv:2309.09313"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 4.9 turns a stochastic embedding into geodesic trees of distortion D into a linear extension operator of norm at most 8D. The factor 8 comes from Theorem 4.3 there, which removes extra vertices from the trees. The averaging of path integrals after it has factor 1. Spanning trees have no extra vertices, and for them this averaging, as in the Lean theorem proj_of_str, gives the second inequality of diamond_projection_stretch, λ*(G) ≤ τ*(G)."
+  - title: "Metric Embedding via Shortest Path Decompositions"
+    authors:
+      - "Ittai Abraham"
+      - "Arnold Filtser"
+      - "Anupam Gupta"
+      - "Ofer Neiman"
+    id: "https://arxiv.org/abs/1708.04073"
+    type: paper
+    location: "arXiv:1708.04073"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper embeds graphs of bounded pathwidth in l_p. It does not choose spanning trees. Only the abstract was read."
+  - title: "Cycle spaces: invariant projections and applications to transportation cost"
+    authors:
+      - "Stephen J. Dilworth"
+      - "Denka Kutzarova"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/2305.12582"
+    type: paper
+    location: "arXiv:2305.12582"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper computes the norm of the orthogonal cut projection on the Hamming cube with unit lengths. It is one projection on one family of graphs."
+  - title: "Cuts, Trees and ℓ1-Embeddings of Graphs"
+    authors:
+      - "Anupam Gupta"
+      - "Ilan Newman"
+      - "Yuri Rabinovich"
+      - "Alistair Sinclair"
+    id: "https://doi.org/10.1007/s00493-004-0015-x"
+    type: paper
+    location: "Theorems 5.4 and 5.6; Combinatorica 24(2) (2004), 233-269"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 5.4 gives random subtrees of distortion at most 8 for connected graphs without a K_{2,3} minor. Theorem 5.6 gives an infinite series-parallel family on which every random embedding into dominating tree metrics incurs distortion Ω(log n), where n is the number of vertices. The case k = 0 of class_stretch_bounds treats all connected graphs without K_4 minor that have an edge, with the bound 16002 (1 + d(G)). The companion paper has its own proof of the constant 8 for the graphs that it needs there and cites Theorem 5.4 beside it. Lean argues in another way and proves neither the constant 8 nor Theorem 5.6."
+  - title: "A Tight Upper Bound on the Probabilistic Embedding of Series-Parallel Graphs"
+    authors:
+      - "Yuval Emek"
+      - "David Peleg"
+    id: "https://doi.org/10.1137/090745441"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 23(4) (2009), 1827-1841"
+    relationship: background
+    author_endorsement: n/a
+    note: "Random spanning trees with logarithmic distortion for unweighted series-parallel graphs. The bound is in terms of the size of the graph. Only the abstract was read."
+  - title: "Embeddings of Topological Graphs: Lossy Invariants, Linearization, and 2-Sums"
+    authors:
+      - "Amit Chakrabarti"
+      - "Alexander Jaffe"
+      - "James R. Lee"
+      - "Justin Vincent"
+    id: "https://doi.org/10.1109/focs.2008.79"
+    type: paper
+    location: "FOCS 2008, 761-770"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper turns lower bounds for the distortion of subdivisions into lower bounds for random tree embeddings of families built by 2-sums."
+  - title: "Stochastic Embeddings of Graphs into Trees"
+    authors:
+      - "Thomas Schlumprecht"
+      - "Garrett Tresch"
+    id: "https://arxiv.org/abs/2306.06222"
+    type: paper
+    location: "Main Theorem; arXiv:2306.06222"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The Main Theorem includes that the distortion of random embeddings of the uniform diamond D_h into trees has order h. With monotonicity under minors this yields one direction of four_bounded_quantities: bounded τ* forces bounded diamond height. Lean obtains that direction from diamond_projection_stretch, for spanning trees only, and proves no bound for other tree embeddings."
+  - title: "Transportation cost spaces and stochastic trees"
+    authors:
+      - "Rubén Medina"
+      - "Garrett Tresch"
+    id: "https://arxiv.org/abs/2501.08656"
+    type: paper
+    location: "Theorem 4.2; arXiv:2501.08656"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 4.2 bounds the stochastic tree distortion of the k-th Laakso graph by 8k."
+  - title: "Embedding k-Outerplanar Graphs into l1"
+    authors:
+      - "Chandra Chekuri"
+      - "Anupam Gupta"
+      - "Ilan Newman"
+      - "Yuri Rabinovich"
+      - "Alistair Sinclair"
+    id: "https://doi.org/10.1137/S0895480102417379"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 20(1) (2006), 119-136"
+    relationship: background
+    author_endorsement: n/a
+    note: "Approximates k-outerplanar graphs, for each fixed k, by random tree metrics with constant distortion. Only the abstract was read."
+  - title: "k-Outerplanar Graphs, Planar Duality, and Low Stretch Spanning Trees"
+    authors:
+      - "Yuval Emek"
+    id: "https://doi.org/10.1007/s00453-010-9423-z"
+    type: paper
+    location: "Algorithmica 61(1) (2011), 141-160"
+    relationship: background
+    author_endorsement: n/a
+    note: "Treats random spanning trees of planar graphs of fixed outerplanarity through planar layers. No tree distribution on a subgraph is prescribed."
+  - title: "Peeling Half the Onion: Embedding k-Outerplanar Graphs into ℓ1 and Trees with a Polynomial Distortion (in k)"
+    authors:
+      - "Hsien-Chih Chang"
+      - "Jonathan Conroy"
+      - "William Eliot"
+      - "Hung Le"
+      - "Vinayak"
+    id: "https://arxiv.org/abs/2610.10888"
+    type: paper
+    location: "Theorem 1.1; arXiv:2610.10888"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 1.1 embeds the metrics of k-outerplanar graphs into random trees with expected distortion polynomial in k."
+  - title: "Logarithmic Embeddings into Probabilistic Spanning Trees for Distances and Capacities"
+    authors:
+      - "Mohammad Hajiaghayi"
+    id: "https://arxiv.org/abs/2611.05189"
+    type: paper
+    location: "Theorem 1.1(i) and Corollary 10.2; arXiv:2611.05189"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 1.1(i) gives spanning-tree stretch logarithmic in the number of vertices for all positive lengths, and Corollary 10.2 a lower bound of the same order on diamonds. With monotonicity under minors the lower bound yields one direction of four_bounded_quantities: bounded τ* forces bounded diamond height. Lean obtains that direction from diamond_projection_stretch and does not prove Theorem 1.1(i)."
+  - title: "On relations between transportation cost spaces and ℓ1"
+    authors:
+      - "Sofiya Ostrovska"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/1910.03625"
+    type: paper
+    location: "Theorem 3.1; arXiv:1910.03625, https://doi.org/10.1016/j.jmaa.2020.124338; Journal of Mathematical Analysis and Applications 491(2) (2020), 124338"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 3.1 is for a finite metric space. It identifies the transportation cost space with the quotient of the weighted sum-norm space on the edges of the complete graph of all pairs by the cycle space of that graph. For a weighted graph with its shortest-path distance the edges of the graph suffice: a flow on a pair can be moved to a shortest path between its ends at the same cost, and an edge costs at least the distance of its ends. Together with the correspondence between projections and routings this gives the identity in routing_duality. Lean proves that identity directly and does not state the quotient. The other identifier is doi:10.1016/j.jmaa.2020.124338."
+  - title: "Universally-Optimal Distributed Shortest Paths and Transshipment via Graph-Based L1-Oblivious Routing"
+    authors:
+      - "Goran Zuzic"
+      - "Gramoz Goranci"
+      - "Mingquan Ye"
+      - "Bernhard Haeupler"
+      - "Xiaorui Sun"
+    id: "https://arxiv.org/abs/2110.15944"
+    type: paper
+    location: "arXiv:2110.15944"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper constructs an approximate l_1 oblivious routing whose guarantee depends on the size of the graph."
+  - title: "On Minimum Average Stretch Spanning Trees in Polygonal 2-trees"
+    authors:
+      - "N. S. Narayanaswamy"
+      - "G. Ramakrishna"
+    id: "https://arxiv.org/abs/1401.0432"
+    type: paper
+    location: "arXiv:1401.0432v2"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 2 is an algorithm for a spanning tree of minimum average stretch on unweighted polygonal 2-trees."
+  - title: "Hyperplanes of finite-dimensional normed spaces with the maximal relative projection constant"
+    authors:
+      - "Tomasz Kobos"
+    id: "https://doi.org/10.1017/S0004972715000088"
+    type: paper
+    location: "Example on p. 448; Bulletin of the Australian Mathematical Society 91(3) (2015), 447-463"
+    relationship: background
+    author_endorsement: n/a
+    note: "An example on p. 448 gives the projection constant 2 - 2/n of the sum-zero hyperplane in dimension n with the maximum norm. This is the value of λ for a cycle with n ≥ 3 unit edges. Lean does not prove this value."
+  - title: "Tractability of Multivariate Problems, Volume I: Linear Information"
+    authors:
+      - "Erich Novak"
+      - "Henryk Woźniakowski"
+    id: "https://doi.org/10.4171/026"
+    type: book
+    location: "EMS Tracts in Mathematics 6 (2008)"
+    relationship: background
+    author_endorsement: n/a
+    note: "The book compares adaptive with nonadaptive linear information for linear functionals and reports Bakhvalov's result. It has no protected output equations."
+  - title: "Analysis on Laakso graphs with application to the structure of transportation cost spaces"
+    authors:
+      - "Stephen J. Dilworth"
+      - "Denka Kutzarova"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/2007.07949"
+    type: paper
+    location: "Theorem 24; arXiv:2007.07949, https://doi.org/10.1007/s11117-021-00821-w; Positivity 25(4) (2021), 1403-1435"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 24 gives the exact projection constant 2n/3 + 7/9 + (2/9)4^(-n) for the unit diamond D_n, n ≥ 1. It implies (1 + n)/4 ≤ λ*(D_n), a case of the first inequality of diamond_projection_stretch. The companion paper credits the theorem and proves the lower bounds for two and for three branches directly. Lean proves the inequality for all connected graphs with an edge from smaller lower bounds of its own and does not prove the exact value. The other identifier is doi:10.1007/s11117-021-00821-w."
+  - title: "Lower Estimates for L_1-Distortion of Transportation Cost Spaces"
+    authors:
+      - "Chris Gartland"
+      - "Mikhail Ostrovskii"
+    id: "https://arxiv.org/abs/2602.14852"
+    type: paper
+    location: "Theorem 1.2 and Corollary 4.21; arXiv:2602.14852"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 1.2 and Corollary 4.21 give logarithmic lower bounds for the L_1 distortion of transportation cost spaces on diamond and Laakso graphs. Through the correspondence between projections and routings they yield lower bounds of the same order for λ on these graphs. For diamonds Lean proves such a lower bound for λ by an argument of its own (diamond_proj_lower), and it proves nothing about L_1 distortion."
+  - title: "Isometric structure of transportation cost spaces on finite metric spaces"
+    authors:
+      - "Sofiya Ostrovska"
+      - "Mikhail I. Ostrovskii"
+    id: "https://arxiv.org/abs/2112.02689"
+    type: paper
+    location: "arXiv:2112.02689"
+    relationship: background
+    author_endorsement: n/a
+    note: "The paper characterizes optimal transport plans for a single demand by directed cycles. The quantity λ asks for one linear map that serves all demands."
+  - title: "A graph-theoretic game and its application to the k-server problem"
+    authors:
+      - "Noga Alon"
+      - "Richard M. Karp"
+      - "David Peleg"
+      - "Douglas West"
+    id: "https://doi.org/10.1137/S0097539792224474"
+    type: paper
+    location: "SIAM Journal on Computing 24(1) (1995), 78-100"
+    relationship: background
+    author_endorsement: n/a
+    note: "Low-stretch spanning trees of general graphs with n vertices, with bounds that grow with n. Read through the accounts of Borradaile et al. and of Hajiaghayi."
+  - title: "Approximation algorithms for the 0-extension problem"
+    authors:
+      - "Gruia Calinescu"
+      - "Howard Karloff"
+      - "Yuval Rabani"
+    id: "https://doi.org/10.1137/S0097539701395978"
+    type: paper
+    location: "SIAM Journal on Computing 34(2) (2005), 358-372"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "A random order and a random radius define clusters. The written proof uses this clustering to bound λ(K, ℓ) by 18 H_s for every connected graph K with s vertices and positive edge lengths ℓ, where H_s = 1 + 1/2 + … + 1/s. Its proof of the upper bound in Part (V) uses this bound. Lean does not formalize it. It proves the upper bound in crossing_price_bounds by another route: height_matching and height_log bound the diamond height, and price_upper turns this into a bound for the price. Read through the accounts of Hajiaghayi and of Mendel and Naor, Ramsey partitions and proximity data structures, arXiv:cs/0511084."
+  - title: "A tight bound on approximating arbitrary metrics by tree metrics"
+    authors:
+      - "Jittat Fakcharoenphol"
+      - "Satish Rao"
+      - "Kunal Talwar"
+    id: "https://doi.org/10.1016/j.jcss.2004.04.011"
+    type: paper
+    location: "Journal of Computer and System Sciences 69(3) (2004), 485-497"
+    relationship: background
+    author_endorsement: n/a
+    note: "A random order and a random radius give random trees with logarithmic distortion for all finite metrics. The trees need not be subgraphs. Read through the account of Schlumprecht."
+  - title: "Low-Stretch Spanning Trees via Smoothed Analysis of Dijkstra's Algorithm"
+    authors:
+      - "Ioannis Dorkofikis"
+      - "Bernhard Haeupler"
+      - "Maximilian Probst Gutenberg"
+      - "Antti Roeyskoe"
+      - "Aurelio Sulser"
+      - "Gernot Zöcklein"
+    id: "https://arxiv.org/abs/2609.35136"
+    type: paper
+    location: "arXiv:2609.35136"
+    relationship: background
+    author_endorsement: n/a
+    note: "Small random changes of the lengths turn shortest path trees into low-stretch spanning trees of general graphs. Only the abstract was read."
+  - title: "Probabilistic Metric Embedding via Metric Labeling"
+    authors:
+      - "Kamesh Munagala"
+      - "Govind S. Sankar"
+      - "Erin Taylor"
+    id: "https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2023.2"
+    type: paper
+    location: "LIPIcs 275, 2:1-2:10, APPROX/RANDOM 2023"
+    relationship: background
+    author_endorsement: n/a
+    note: "On random embeddings of metrics into trees. Only the bibliographic record was read."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "SpanningTreesIsometricSubgraphsNetwork"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "SpanningTreesIsometricSubgraphsNetwork/Verify.lean"
+  sanity_file: "SpanningTreesIsometricSubgraphsNetwork/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 24
+  exact_claims: 24
+  total_claims: 24
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 24 compared statements, with no external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the compared statements."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "Suprema and prices are extended real numbers. The suprema R_sub(G), R(𝒞, J) and R(𝒞) are taken in [0, ∞], and each is 0 over an empty family of instances. The diamond height is defined as a supremum, and diamond_height_attained shows that it is a natural number. A distribution on spanning trees is a probability mass function whose possible values are all spanning trees. The definition of λ minimizes over the orientations of the edges as well, and for connected graphs with an edge and positive lengths routing_duality shows that each orientation gives the same minimum. The graph without vertices has pathwidth 0. An estimator is a function on all vectors of reports, and only its values at feasible observations matter. Bags of a path decomposition may be empty, and a sequence without bags is a path decomposition of the graph without vertices. Isomorphic graphs may live on different types, and minors, subdivisions and classes allow this."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SpanningTreesIsometricSubgraphsNetwork"
+  theorems:
+    - name: "extension_substitution_recovery"
+      informal: "The whole theorem: the conjunction of the statements of Parts (I) to (V). These are the statements of the next 20 theorems of this list, from isometric_extension to class_price_attained, each with its own hypotheses."
+    - name: "isometric_extension"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A (A ≥ 1) if for every edge the expected tree distance of its two ends is at most A times its length. Let G be a connected graph with positive edge lengths, X a connected isometric subgraph with at least one vertex, and A, M ≥ 1. Let μ_X be a distribution on the spanning trees of X of stretch at most A, and let every component of G - V(X) have a distribution on its spanning trees of stretch at most M. Then G has a distribution on its spanning trees of stretch at most 8001 A M ≤ 10^5 A M whose restriction to X has the distribution μ_X."
+    - name: "shortest_path_extension"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A (A ≥ 1) if for every edge the expected tree distance of its two ends is at most A times its length. Let G be a connected graph with positive edge lengths, P a shortest path in G, and M ≥ 1 such that every component of G - V(P) has a distribution on its spanning trees of stretch at most M. Then G has a distribution on its spanning trees of stretch at most 8001 M all of whose trees contain P."
+    - name: "classes_subgraphs_and_minors"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. For every k ≥ 0 the classes 𝒰_k and 𝒱_k contain every subgraph of each of their members. Every minor of a graph in 𝒰_k is in 𝒰_(2k), and every minor of a graph in 𝒱_k is in 𝒱_(2k)."
+    - name: "classes_not_contraction_closed"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. For every k ≥ 1 there are a graph in 𝒰_k and an edge whose contraction gives a graph outside 𝒰_k, and the same holds for 𝒱_k. So neither class is minor-closed."
+    - name: "smallest_contraction_failures"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. The least number of vertices of a graph in 𝒰_1 that has an edge whose contraction leads out of 𝒰_1 is 7, and so is the least number of vertices of a graph in 𝒰_1 with some minor outside 𝒰_1. For 𝒱_1 both numbers are 8."
+    - name: "class_stretch_bounds"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. Let k ≥ 0 and let G be a connected graph with at least one edge. If G is in 𝒰_k, then τ*(G) ≤ 24003^k ≤ (10^5)^k. If G is in 𝒱_k, then τ*(G) ≤ 24003^k · 16002 (1 + d(G)) ≤ (10^5)^(k+1) (1 + d(G))."
+    - name: "stretch_minor_monotone"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. If a connected graph Z with at least one edge is a minor of a connected graph G, then τ*(Z) ≤ τ*(G)."
+    - name: "minor_stretch_bounds"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. Let k ≥ 0 and let the connected graph Z with at least one edge be a minor of a graph G, which need not be connected. If G is in 𝒰_k, then τ*(Z) ≤ (10^5)^k. If G is in 𝒱_k, then τ*(Z) is at most the smaller of (10^5)^(k+1) (1 + d(G)) and (10^5)^(2k+1) (1 + d(Z))."
+    - name: "bounded_adhesion"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. The adhesion of a path decomposition is the largest size of the intersection of two consecutive bags, or 0 if there is at most one bag. Let i ≥ 0 and a ≥ 1 be integers, and let G have a path decomposition of adhesion at most a. If all graphs induced by the bags are in 𝒰_i, then G is in 𝒰_(i+a-1). If all of them are in 𝒱_i, then G is in 𝒱_(i+a-1)."
+    - name: "bounded_pathwidth"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. A graph of pathwidth 0 is in 𝒰_0. For every integer p ≥ 1, every graph in 𝒰_(p-1) is in 𝒰_p, and every graph G of pathwidth at most p is in 𝒰_(p-1). If such a G is also connected and has at least one edge, then τ*(G) ≤ 24003^(p-1) ≤ (10^5)^p."
+    - name: "apex_subset_classV"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. 𝒢_0 is the class of graphs without K_4 minor, and a graph is in 𝒢_k, k ≥ 1, if each of its blocks has a vertex whose deletion leaves a graph in 𝒢_(k-1). 𝒢_k ⊆ 𝒱_k for every k ≥ 0."
+    - name: "decorated_ladders"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. 𝒫_0 is the class of graphs without K_4 minor, and a graph is in 𝒫_r, r ≥ 1, if each of its blocks is in 𝒫_(r-1) or has a simple path whose vertices can be deleted to leave a graph in 𝒫_(r-1). The decorated binary ladder Z_h has for each node u of the complete rooted binary tree of height h four pairwise adjacent vertices, two of which are the rail vertices of u, and the first (second) rail vertices of adjacent nodes are adjacent; there are no other edges. For every h ≥ 0, Z_h is in 𝒱_1, τ*(Z_h) ≤ 8001 · 4002, d(Z_h) ≤ 4 · 8001 · 4002, and Z_h is not in 𝒫_r for any r ≥ 0 with 3r ≤ h."
+    - name: "diamond_projection_stretch"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. λ(G, ℓ) is the least operator norm, for the norm max |x_e|/ℓ_e (0 if there is no edge), of a linear projection onto the gradient space of the graph G with edge lengths ℓ, and λ*(G) is its supremum over all positive lengths. For every connected graph G with at least one edge, (1 + d(G))/4 ≤ λ*(G) ≤ τ*(G)."
+    - name: "routing_duality"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. λ(G, ℓ) is the least operator norm, for the norm max |x_e|/ℓ_e (0 if there is no edge), of a linear projection onto the gradient space of the graph G with edge lengths ℓ, and λ*(G) is its supremum over all positive lengths. A linear oblivious routing sends every zero-sum vertex demand b linearly to a flow with boundary b. Its ratio is the supremum, over the nonzero zero-sum demands b, of the weighted sum norm Σ ℓ_e |f_e| of the routed flow divided by the infimum of that norm over the flows with boundary b, and 0 if b = 0 is the only zero-sum demand. Let G be a connected graph with at least one edge and positive edge lengths ℓ, with any orientation. Then λ(G, ℓ) is the least operator norm of a projection onto the gradient space for this orientation, and it is the least ratio of a linear oblivious routing. Both least values are attained."
+    - name: "subdivision_price_bounds"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. λ(G, ℓ) is the least operator norm, for the norm max |x_e|/ℓ_e (0 if there is no edge), of a linear projection onto the gradient space of the graph G with edge lengths ℓ, and λ*(G) is its supremum over all positive lengths. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. R_sub(G) is the supremum of the price over the instances with all half-widths 1 for which H^s is a subdivision of G, and 0 if there are none. For every connected graph G with at least one edge, λ*(G)/4 ≤ R_sub(G) ≤ 5 + 2λ*(G). Moreover one instance with all half-widths 1, all of whose reports are atoms (r - 1, r) or protected and for which H^s is a subdivision of G, has price at least λ*(G)/4 and at least (1 + d(G))/16."
+    - name: "four_bounded_quantities"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. λ(G, ℓ) is the least operator norm, for the norm max |x_e|/ℓ_e (0 if there is no edge), of a linear projection onto the gradient space of the graph G with edge lengths ℓ, and λ*(G) is its supremum over all positive lengths. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. R_sub(G) is the supremum of the price over the instances with all half-widths 1 for which H^s is a subdivision of G, and 0 if there are none. Let k ≥ 0 and let 𝒦 be a nonempty collection of connected graphs in 𝒱_k, each with at least one edge. Then the suprema over 𝒦 of d, of τ*, of λ* and of R_sub are all finite or all infinite."
+    - name: "crossing_price_bounds"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. For a class 𝒞 of graphs, d(𝒞) is the supremum of d(G) over 𝒞, and R(𝒞) is the supremum of the price over the instances with H^s in 𝒞, and 0 if there are none. The crossing graph of an instance has the protected intervals other than (0, n) as vertices, and two are adjacent if their end points strictly alternate. For a finite simple graph J, R(𝒞, J) is the supremum of the price over the instances with H^s in 𝒞 whose crossing graph is isomorphic to a subgraph of J, and 0 if there are none, ν(J) is the matching number of J, and log is the natural logarithm. Let k ≥ 0 and let 𝒞 be a minor-closed class of graphs that is contained in 𝒱_k and contains the graph with one vertex. Let J be a finite simple graph, and let J have a vertex or 𝒞 contain a graph with at least one edge. With m = min{d(𝒞), log(1 + ν(J))}, (1 + m)/18 ≤ R(𝒞, J) ≤ (10^5)^(k+1) (1 + m)."
+    - name: "class_price_bounds"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. For a class 𝒞 of graphs, d(𝒞) is the supremum of d(G) over 𝒞, and R(𝒞) is the supremum of the price over the instances with H^s in 𝒞, and 0 if there are none. The crossing graph of an instance has the protected intervals other than (0, n) as vertices, and two are adjacent if their end points strictly alternate. Let k ≥ 0 and let 𝒞 be a minor-closed class of graphs that is contained in 𝒱_k and contains the graph with one vertex. Then (1 + d(𝒞))/18 ≤ R(𝒞) ≤ (10^5)^(k+1) (1 + d(𝒞)), and R(𝒞) is infinite if and only if d(𝒞) is."
+    - name: "crossing_price_attained"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. For a class 𝒞 of graphs, d(𝒞) is the supremum of d(G) over 𝒞, and R(𝒞) is the supremum of the price over the instances with H^s in 𝒞, and 0 if there are none. The crossing graph of an instance has the protected intervals other than (0, n) as vertices, and two are adjacent if their end points strictly alternate. For a finite simple graph J, R(𝒞, J) is the supremum of the price over the instances with H^s in 𝒞 whose crossing graph is isomorphic to a subgraph of J, and 0 if there are none, ν(J) is the matching number of J, and log is the natural logarithm. Let k ≥ 0 and let 𝒞 be a minor-closed class of graphs that is contained in 𝒱_k and contains the graph with one vertex. Let J be a finite simple graph, and let J have a vertex or 𝒞 contain a graph with at least one edge. Then one instance with all half-widths 1, all of whose reports are atoms (r - 1, r) or protected, with H^s in 𝒞 and with crossing graph isomorphic to a subgraph of J, has price at least (1 + min{d(𝒞), log(1 + ν(J))})/18. Its crossing graph is a perfect matching or has at most one vertex."
+    - name: "class_price_attained"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. 𝒰_0 is the class of graphs whose underlying simple graph is a forest, and 𝒱_0 the class of graphs without K_4 minor. For k ≥ 1 a graph is in 𝒰_k if each of its blocks is in 𝒰_(k-1) or arises from a connected graph in 𝒰_i when its edges are replaced by two-terminal networks that leave a graph in 𝒰_j after the vertices of any path between the terminals are deleted, for some i, j ≥ 0 with i + j + 1 ≤ k. The class 𝒱_k is defined in the same way from 𝒱_(k-1), with one of the two levels i and j referring to 𝒱 and the other to 𝒰. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. For a class 𝒞 of graphs, d(𝒞) is the supremum of d(G) over 𝒞, and R(𝒞) is the supremum of the price over the instances with H^s in 𝒞, and 0 if there are none. The crossing graph of an instance has the protected intervals other than (0, n) as vertices, and two are adjacent if their end points strictly alternate. Let k ≥ 0 and let 𝒞 be a minor-closed class of graphs that is contained in 𝒱_k and contains the graph with one vertex. Consider the instances with all half-widths 1, all of whose reports are atoms (r - 1, r) or protected, with H^s in 𝒞 and with a crossing graph that is a perfect matching or has at most one vertex. If d(𝒞) is finite, one of them has price at least (1 + d(𝒞))/18. If d(𝒞) is infinite, their prices are arbitrarily large."
+    - name: "least_stretch_attained"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. τ*(G) is the supremum, over all positive edge lengths, of the least stretch of a distribution on the spanning trees of the connected graph G. The stretch is the largest ratio, over the edges, of the expected tree distance of the two ends to the length of the edge, and 1 if there is no edge. For a connected graph G and any positive edge lengths, some distribution on the spanning trees of G has the least stretch, and τ*(G) is a real number."
+    - name: "diamond_height_attained"
+      informal: "Graphs are finite and loopless, and parallel edges are allowed. D_0 is an edge, D_(h+1) consists of two parallel branches of two copies of D_h in series, and d(G) is the largest h ≥ 1 such that D_h is a minor of the underlying simple graph of G, or 0 if there is none. For every graph G, d(G) is a natural number, and for h ≥ 1 the diamond D_h is a minor of the underlying simple graph of G if and only if h ≤ d(G)."
+    - name: "recovery_errors_finite"
+      informal: "A recovery instance has n ≥ 2 real unknowns, reports on interval sums that form a connected simple graph on {0, …, n}, a positive error half-width for each report, and a protected forest of reports that contains (0, n). An estimator is conserved if its interval sums over the protected intervals are the reported ones for every feasible observation. The price is L/N. N is the infimum of the worst-case error over conserved estimators, and L is the infimum over conserved linear estimators that are exact without noise. H^s is the underlying simple graph of the path 0, …, n of the atoms (r - 1, r) after the vertices of each component of the protected forest are identified. For every recovery instance 0 < N ≤ L < ∞, so its price L/N is a real number and at least 1."

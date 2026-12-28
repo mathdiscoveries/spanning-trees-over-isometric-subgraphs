@@ -1,0 +1,1530 @@
+'SpanningTreesIsometricSubgraphsNetwork.Bal.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Bal.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Bl.at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dec.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dec.single_bag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dec.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dec.terminals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Desc.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Desc.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dual.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dual.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Dual.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Chain.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Chain.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Chain.par_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Chain.ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Pos.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Pos.ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Pref.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Pref.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Pref.ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Swap.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Swap.pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Swap.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.par_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.Tight.ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.dist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.exists_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.idx_par_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.idx_par_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.idx_ser_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.idx_ser_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.len_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.one_lt_exp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Expr.region_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Fan.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Fan.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.eq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.le₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.le₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.restrict₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Glue.restrict₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.GoodAt.setAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.GoodP.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.HasK4.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.HasK4.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.HasK4.two_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsBlock.eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsBlock.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsBlock.nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsConn.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsConn.exists_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsConn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsConn.reach' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.conn_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.conn_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.core_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.core_minor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.link_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.net_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.start_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsExpansion.stop_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsFiniteLoopless.ne' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.not_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.terminal₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.terminal₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsModel.uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsNonseparable.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsNonseparable.exists_link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsNonseparable.of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsOrientation.compare' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsPath.tail' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsProj.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree.bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsSpanningTree.eq_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.append' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.closed' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.deleteEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.deleteVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.edge_mem' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.end_mem_walkSupport' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.left_mem' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.right_mem' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.split' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.support_mem' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.toPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.IsWalk.transfer' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.K4_of_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.K4_of_uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.All.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.All.coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.All.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.All.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_le_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_mono'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.E_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.all_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.all_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.all_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.exists_toPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.exists_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.exists_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.toPMF_apply_toReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.toPMF_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.toPMF_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.toPMF_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Law.tsum_toPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Leads.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.isMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Mnr.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Nb.mono' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Nb.mono_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Nr.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.corePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.core_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.edge_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.isometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.len_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.mem_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.netPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.stop_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.str_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.supp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.trail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Paths.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.of_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.reorient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Proj.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Rc.mono' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Reach.chain' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.closed' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.delete_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.exists_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.induce_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.left_mem' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Reach.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.of_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.of_link' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Reach.refl' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Reach.right_mem' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Reach.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Reach.trans' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Real.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.classV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.edg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.exists_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.lab_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.not_hasK4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.str' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.ter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Real.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Rule.core_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Rule.net_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.adhesion_no_bags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.adhesion_one_bag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.adhesion_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.adhesion_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.apexClass_one_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.apexClass_zero_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.apex_subset_classV_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.atomicGraph_atom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.atomicGraph_loops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.bounded_adhesion_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.bounded_pathwidth_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classPrice_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classPrice_empty_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classPrice_fewEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classU_zero_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classU_zero_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classV_zero_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classV_zero_delete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classV_zero_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.class_price_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.class_price_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.class_stretch_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classes_not_contraction_closed_nonvacuous' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.classes_subgraphs_and_minors_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.complete_finiteLoopless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.conservedError_small_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.conservedError_small_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.contractEdge_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.contractEdge_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossingGraph_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossingGraph_nested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossingPrice_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossingPrice_empty_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossingPrice_fewEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossing_price_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.crossing_price_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.decoratedLadder_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.decoratedLadder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.decorated_ladders_nonvacuous' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondHeight_diamond_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondHeight_edge_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondStart_word' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondStart_word_ne' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondStop_word' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamondStop_word_ne' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_height_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_one_terminals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_projection_stretch_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.diamond_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.expectedDist_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.expectedDist_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.four_bounded_quantities_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.gradientSpace_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.gradientSpace_edge_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.hasMatchingCrossings_nested' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.hasMatchingCrossings_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.incidence_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.incidence_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.infiniteLadder_no_rail' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.infiniteLadder_rail' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.intervalGraph_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.intervalGraph_not_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.intervalSum_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.intervalSum_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isAdmissible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isAdmissible_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isAtomicOrGuarded_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isAtomicOrGuarded_wide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isBlock_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isBlock_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isComponent_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isComponent_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isConn_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isConn_edgeless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isConserved_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isConserved_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isExpansionOver_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isExpansionOver_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isExpansion_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isExpansion_edgeless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isFiniteLoopless_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isFiniteLoopless_loop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isGradientProjection_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isGradientProjection_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isIsometric_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isIsometric_long' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isLinearRouting_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isLinearRouting_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isMinorClosed_fewEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isMinorClosed_withEdge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isMinor_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isMinor_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNetwork_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNetwork_edge_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNoise_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNoise_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNonseparable_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isNonseparable_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isOrientation_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isOrientation_same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPathDecomposition_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPathDecomposition_edge_no_bags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPathDecomposition_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPathDecomposition_no_bags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPath_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isPath_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isSpanningTree_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isSpanningTree_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isSubdivision_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isSubdivision_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isTreeLaw_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isTreeLaw_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isUnitWidth_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isUnitWidth_wide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isWalk_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isWalk_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.isometric_extension_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.least_stretch_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.linearError_small_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.linearError_small_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.matchingNumber_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.matchingNumber_edgeless' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.maxNorm_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.maxNorm_edge_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.minor_stretch_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.not_isLink_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.observe_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.observe_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.operatorNorm_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.operatorNorm_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathDeletionClass_one_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathDeletionClass_zero_K4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathDist_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathDist_edge_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathwidth_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.pathwidth_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.point_minor_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.price_small_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.price_small_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.projectionNormSup_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.projectionNormSup_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.projectionNorm_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.projectionNorm_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.recovery_errors_finite_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.routingCost_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.routingCost_unit_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.routingRatio_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.routingRatio_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.routing_duality_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.shortest_path_extension_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.simplification_double' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.simplification_double_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.small_fewEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.stretch_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.stretch_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.stretch_minor_monotone_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.subdivisionPrice_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.subdivisionPrice_point_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.subdivision_price_bounds_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.sumNorm_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.sumNorm_edge_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.supOver_empty_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.supOver_fewEdges' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.treeLaw_of_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.treeStretchSup_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.treeStretchSup_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.treeStretch_edge_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.treeStretch_edge_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.walkLength_back' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.walkLength_back_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.walkSupport_edge' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.walkSupport_ne' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.worstError_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.worstError_small_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.zeroSumDemands_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Sanity.zeroSumDemands_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.conn_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.isBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.link₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.model_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Split.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Step.symm' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.Str.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Str.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Str.of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Str.of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Str.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.exists_index' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.SubData.gradK_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.grad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.grad_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.proj_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.proj_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.spread_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.spread_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.sumK_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.sumK_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.sum_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.sum_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.SubData.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.double_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.double_ser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.ser₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Ter.ser₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Two.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Two.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Wk.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Wk.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Wk.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.Wk.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.WordFor.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.acyclic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.acyclic_of_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ad_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ad_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.apex_subset_classV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.apex_subset_pathDeletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.apply_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.atom_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.atomicGraph_vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.atomic_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bare_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bare_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bare_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bd_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bd_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.block_eq_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bound_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bounded_adhesion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.bounded_pathwidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.box_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.box_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.box_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.box_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.branch_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.canon_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cell_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_of_bags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classU_zero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classV_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classV_zero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classV_zero_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.class_price_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.class_price_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.class_stretch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classes_not_contraction_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.classes_subgraphs_and_minors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_adhesion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_mnr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_mono_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_of_blocks'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_zero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cls_zero_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cn_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.coe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.coe_pow'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.coe_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.compAt_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.compAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.compAt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.compAt_vertexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.comp_kp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.comp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.complete_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.component_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.conn_induce_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.conn_of_vertexSet' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.conn_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.conn_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.conn_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.conn_union_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cons_suffix' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.conservedError_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.contract_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.contract_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.copies_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.core_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.count_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.covering_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cq_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cq_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.crossing_price_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.crossing_price_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cv'_of_cv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cv_of_cv'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.cv_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dcd_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dcd_true' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.dec_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dec_of_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dec_single' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.decorated_ladders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.deleteVerts_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.deleteVerts_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.deleteVerts_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.deleteVerts_support_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.detour_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.detour_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dg_dn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dg_vals' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.dglue_nil' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.dglue_snoc' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamondHeight_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamondHeight_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamondHeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamondStart_eq_mid' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.diamondStart_ne_sink' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.diamondStart_ne_stop' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.diamondStop_eq_mid' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.diamondStop_ne_source' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_bl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_height_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_proj_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_projection_stretch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.diamond_two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dn_dg' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.dn_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.dset_glue' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edgeRouting_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edgeRouting_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edgeSet_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_finiteLoopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_nonseparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edge_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.edgeless_not_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.emb_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.emb_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.end_le_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.end_not_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.enter_leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.err_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.excluded_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.excluded_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_bags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_bl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_block_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_conserved_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_edge_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_expr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_functionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_integer_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_linear_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_link_of_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_maximal_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_orientation' depends on axioms: [Classical.choice]
+'SpanningTreesIsometricSubgraphsNetwork.exists_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_projectionNormSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_rooting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_smallest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_spanningTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_spanning_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_str' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_treeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_treeStretchSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_unique_shortest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_walk_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exists_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exit_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.exp_half_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.expansion_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.expectedDist_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.expectedDist_toPMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ext_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.extendBags_of_ge' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.extendBags_of_lt' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.extension_substitution_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fan_step_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fewEdges_classV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fewEdges_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fewEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fewEdges_minorClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fewEdges_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fib_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fin4_cases' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fin4_ne' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.finite_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.finite_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.finite_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.finite_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.finite_spanningTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.forest_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.four_bounded_quantities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fp_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fst_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fst_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.fst_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.full_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.glue_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.glue_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.glue_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.glue_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.goodP_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.grad_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.gradientProjection_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.gradientProjection_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.gradientSpace_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.gradientSpace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.guardL_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.guarded_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.hasK4_of_mnr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.height_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.height_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.height_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.hs_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.hs_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.hs_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.hs_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.incidence_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.incidence_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.incidence_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.incidence_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.induce_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.induce_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.induce_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.inner_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.inner_of_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalGraph_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalGraph_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalGraph_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalSum_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalSum_ofPot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.intervalSum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isBlock_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isComponent_compAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isConn_iff' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.isConn_of_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isLink_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isLink_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isLink_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isMinor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isProj_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isSpanningTree_of_pointers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isSpanningTree_restrict_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isSubdivision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isWalk_nil' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.isWalk_ofFn' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.isWalk_single' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.isometric_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.iv_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.iv_cross'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.iv_iff' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.iv_unique' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.iv_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kd_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kd_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kd_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kd_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.keep_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.keep_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.keep_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.keep_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.keep_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kp_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kp_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kp_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kp_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ks_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ks_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kv_cv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.kv_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lad_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lad_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lad_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lad_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lad_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladderSet_eq' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_adj' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_isBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_le_leafLadder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_not_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ladder_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_diamondHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_linearError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_mul_pathDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_pathDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_pathDist_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.le_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leafLadder_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leaf_injective' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.leaf_isBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leaf_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leaf_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.leaf_ne' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.least_stretch_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.length_support' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.linearError_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.linearError_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.linear_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.link_atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.link_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.link_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.links_comm' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.local_cn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.loop_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lower_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.lt_of_mem_extendBags' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.matchingNumber_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.matching_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.maxNorm_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.maxNorm_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.maxNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_atomGrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_deleteVerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_demands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_inner' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_nestedB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_norms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_under' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.mem_unguard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_walkSupport' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_walkSupport_append' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_wordB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mem_zeroSum_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.min_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.minor_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.minor_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.minor_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.minor_simplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.minor_stretch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mk_atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mk_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mk_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mnr_of_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mnr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mnr_one_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.mnr_simplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ncard_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nestedB_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nestedPot_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nestedPot_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nestedPot_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nestedPot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_no_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_proj_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nested_uprop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.net_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.no_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.node_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.node_le' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.node_mem_under' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.node_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.noncrossing_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.noncrossing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.noncrossing_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nonsep_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nonsep_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.nonsep_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_classU_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_hasK4_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_hasK4_of_nonadj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_pathDeletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_suffix_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.not_zero_of_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.occ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.occ_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ofPot_pot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ofSimpleGraph_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.oneEdge_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_edge_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_edge_core'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_le_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_le_diamondHeight_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_le_projectionNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_le_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.one_le_treeStretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.onw_wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.operatorNorm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.operatorNorm_id_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.operatorNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.outer_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.over_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.over_nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.part_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.part_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathCore_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_congr_expect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_congr_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathDist_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_chain'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_edges_nodup' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_in_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_unique' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.path_word' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathwidth_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pathwidth_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.piece_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.piece_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.point_conn' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.point_treeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pointer_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pointer_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pos_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pot_ofPot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.potential_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pr_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pr_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pr_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.price_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_minor_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_of_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_of_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_of_forall_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_of_str' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.proj_simple_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNormSup_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNormSup_le_treeStretchSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNormSup_minor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNorm_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNorm_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projectionNorm_le_treeStretch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.projection_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pure_treeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.pv_last' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.pv_mid' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.pv_zero' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.quad_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_compAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reach_without' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.real_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.recovery_errors_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.rep_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reportGraph_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reportGraph_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reportGraph_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.reportGraph_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.rep₂_ne_rep₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.restrict_le_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ring_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ring_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ring_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.rounds_contain_K4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.rounds_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.routingCost_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.routingCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.routingRatio_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.routing_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.routing_one_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.setAt_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.setAt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sg_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.shortest_path_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simple_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_of_link' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.simplification_vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.six_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.skip_inj' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallEstimator_conserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallEstimator_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallEstimator_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallEstimator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallMinor_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallMinor_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallMinor_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallNoise_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_class_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_crossing_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_simplification_not_isLink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.small_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.smallest_contraction_failures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.spanningTree_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.split_of_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.start_append' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.start_mem_walkSupport' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_append' does not depend on any axioms
+'SpanningTreesIsometricSubgraphsNetwork.stop_cons' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_eq' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.stop_inj' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_length' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_succ' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stop_zero' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.str_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_cls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_of_treeLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_of_treeStretch_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.str_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stretch_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stretch_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stretch_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stretch_minor_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.stretch_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subdivision_price_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_reach_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.subnet_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.suffix_cons_iff' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.suffix_eq' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.sumL_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sumNorm_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sumNorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sum_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sum_edgeEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sum_rep₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sum_rep₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.supOver_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.sup_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.terminals_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.three_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_isLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_isometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_vertexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.trail_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeLaw_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeLaw_of_str' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeStretchSup_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeStretchSup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeStretch_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.treeStretch_le_of_str' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.tree_of_bridges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.tree_of_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.tree_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.two_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.two_fans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.two_le_worstError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.two_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.unguard_noncrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.unitDemand_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.unitPair_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.unk_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.unmarked_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.uprop_of_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.val_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.val_wo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.vertexSet_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.vertexSet_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.vertex_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkLength_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkLength_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkLength_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkLength_le_of_sublist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkLength_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walkSupport_cons' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.walkSupport_subset_of_sublist' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walk_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walk_instance_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.walk_of_edgeSet_empty' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.walk_split_edge' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.wd_inj' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.wd_length' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.wd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wd_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wired_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wo_child' depends on axioms: [propext, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wo_length' depends on axioms: [propext]
+'SpanningTreesIsometricSubgraphsNetwork.wo_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.wordB_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.word_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.word_uprop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.word_uprop_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.worstError_not_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.worstError_smallEstimator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ws_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ws_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpanningTreesIsometricSubgraphsNetwork.ws_total' depends on axioms: [propext, Classical.choice, Quot.sound]

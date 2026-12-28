@@ -1,0 +1,226 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions",
+  "description": "Graphs are finite and loopless, with parallel edges allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A>=1 if the expected tree distance between the ends of each edge is at most A times its length. Let G be such a graph, let X be a connected isometric subgraph with such a distribution of stretch at most A, and let every component of G-V(X) have one of stretch at most M>=1. Lean proves that G has a distribution of stretch at most 8001AM whose restriction to X is the given one. If G has an edge and pathwidth at most p>=1, it has one of stretch at most 24003^(p-1). Further theorems bound stretch in two hierarchies of graph classes defined by network substitution, relate it to diamond minors and gradient projections, and bound the price of linearity in a conserved recovery problem for interval sums. All 24 compared statements are proved without a cited hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "spanning trees",
+    "low-stretch trees",
+    "isometric subgraphs",
+    "pathwidth",
+    "series-parallel graphs",
+    "diamond graphs",
+    "oblivious routing",
+    "math.CO",
+    "cs.DS",
+    "math.FA",
+    "MSC 2020: 05C05",
+    "MSC 2020: 05C83",
+    "MSC 2020: 05C12",
+    "MSC 2020: 46B20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25725217",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/spanning-trees-over-isometric-subgraphs",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/0022-247X(65)90125-3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/fm-10-1-96-115",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0004-3702(91)90006-6",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0041-5553(71)90017-6",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0910.1409",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2004.08375",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1807.03814",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2309.09313",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1708.04073",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2305.12582",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00493-004-0015-x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/090745441",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/focs.2008.79",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2306.06222",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2501.08656",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1137/S0895480102417379",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00453-010-9423-z",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2610.10888",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.05189",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1910.03625",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.jmaa.2020.124338",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2110.15944",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1401.0432",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1017/S0004972715000088",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4171/026",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2007.07949",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s11117-021-00821-w",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2602.14852",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2112.02689",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1137/S0097539792224474",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/S0097539701395978",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jcss.2004.04.011",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2609.35136",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.APPROX/RANDOM.2023.2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/130908440",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25362529",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}
