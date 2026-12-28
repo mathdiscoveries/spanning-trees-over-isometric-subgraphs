@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "constants of the proofs, levels 0 to 199",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph on 7 vertices",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph on 8 vertices",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "projection for height 1 and 2 branches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "projection for height 2 and 2 branches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "projection for height 1 and 3 branches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "projection for height 2 and 3 branches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lower bound with 2 branches, heights 0 to 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lower bound with 3 branches, heights 0 to 3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nested word of height 1: forest, crossing graph and quotient",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nested word of height 2: forest, crossing graph and quotient",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nested word of height 3: forest, crossing graph and quotient",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {}
+}
