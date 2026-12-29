@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions"
+  name: "Spanning trees over isometric subgraphs"
   description: "Graphs are finite and loopless, with parallel edges allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A>=1 if the expected tree distance between the ends of each edge is at most A times its length. Let G be such a graph, let X be a connected isometric subgraph with such a distribution of stretch at most A, and let every component of G-V(X) have one of stretch at most M>=1. Lean proves that G has a distribution of stretch at most 8001AM whose restriction to X is the given one. If G has an edge and pathwidth at most p>=1, it has one of stretch at most 24003^(p-1). Further theorems bound stretch in two hierarchies of graph classes defined by network substitution, relate it to diamond minors and gradient projections, and bound the price of linearity in a conserved recovery problem for interval sums. All 24 compared statements are proved without a cited hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/spanning-trees-over-isometric-subgraphs"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C05", "05C83", "05C12", "46B20"]
 
 sources:
-  - title: "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions"
+  - title: "Spanning trees over isometric subgraphs"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25725217"
@@ -216,7 +216,7 @@ sources:
     location: "Theorem 4.2; arXiv:2501.08656"
     relationship: background
     author_endorsement: n/a
-    note: "Theorem 4.2 bounds the stochastic tree distortion of the k-th Laakso graph by 8k."
+    note: "Theorem 4.2 bounds the Banach-Mazur distance and stochastic l_1^N-distortion of the transportation cost space of the k-th Laakso graph by 8k (d_1(L_k) <= sd_1(L_k) <= 8k), not its stochastic tree distortion."
   - title: "Embedding k-Outerplanar Graphs into l1"
     authors:
       - "Chandra Chekuri"
@@ -375,9 +375,9 @@ sources:
     id: "https://doi.org/10.1016/j.jcss.2004.04.011"
     type: paper
     location: "Journal of Computer and System Sciences 69(3) (2004), 485-497"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "A random order and a random radius give random trees with logarithmic distortion for all finite metrics. The trees need not be subgraphs. Read through the account of Schlumprecht."
+    note: "A random order and a random radius give random trees with logarithmic distortion for all finite metrics. The trees need not be subgraphs. The lemma on few vertices in sources/proof.md adapts the clustering across dyadic scales and the harmonic sum argument. It uses one random order and radii β 2^j with a single β uniform on [1, 2] to prove λ(K, ℓ) ≤ 18 H_s for every connected graph K with s vertices and positive edge lengths ℓ. The written proof uses this estimate for the upper bound in Part (V). The Lean proof bypasses this lemma. In crossing_price_bounds, height_log uses height_matching to bound the diamond height in terms of the matching number, and price_upper converts the height bound into a price bound. Read through the account of Schlumprecht."
   - title: "Low-Stretch Spanning Trees via Smoothed Analysis of Dijkstra's Algorithm"
     authors:
       - "Ioannis Dorkofikis"

@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Spanning trees over isometric subgraphs, network substitution, and diamond obstructions",
+  "title": "Spanning trees over isometric subgraphs",
   "description": "Graphs are finite and loopless, with parallel edges allowed. A distribution on the spanning trees of a connected graph with positive edge lengths has stretch at most A>=1 if the expected tree distance between the ends of each edge is at most A times its length. Let G be such a graph, let X be a connected isometric subgraph with such a distribution of stretch at most A, and let every component of G-V(X) have one of stretch at most M>=1. Lean proves that G has a distribution of stretch at most 8001AM whose restriction to X is the given one. If G has an edge and pathwidth at most p>=1, it has one of stretch at most 24003^(p-1). Further theorems bound stretch in two hierarchies of graph classes defined by network substitution, relate it to diamond minors and gradient projections, and bound the price of linearity in a conserved recovery problem for interval sums. All 24 compared statements are proved without a cited hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
